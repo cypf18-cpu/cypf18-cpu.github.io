@@ -24,7 +24,7 @@
 
   .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(9,9,15,0.6);border-bottom:1px solid var(--border)}
   .nav-inner{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:1px;cursor:pointer;user-select:none}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:1px;cursor:default;user-select:none}
   .brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:grid;place-items:center;box-shadow:var(--glow);position:relative;overflow:hidden}
   .brand-mark::before{content:"";position:absolute;inset:2px;border-radius:8px;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 50%)}
   .brand-mark svg{width:18px;height:18px;color:#fff;z-index:1}
@@ -102,7 +102,6 @@
   .timer-label{color:var(--muted);font-size:14px}
   .checkpoint-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
-  /* Scroll task */
   .scroll-task{margin:20px 0;padding:20px;background:rgba(9,9,15,0.6);border:1px solid var(--border);border-radius:14px}
   .scroll-task iframe{width:100%;height:340px;border:none;border-radius:10px;background:#000}
   .scroll-progress{margin-top:14px}
@@ -111,7 +110,6 @@
   .scroll-stats{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
   .scroll-stats strong{color:var(--accent)}
 
-  /* Survey task */
   .survey-task{margin:20px 0;padding:20px;background:rgba(9,9,15,0.6);border:1px solid var(--border);border-radius:14px}
   .survey-q{margin-bottom:16px}
   .survey-q label{display:block;font-size:14px;margin-bottom:8px;color:#fff}
@@ -127,35 +125,6 @@
   .key-meta code{color:var(--accent)}
   .expiration-highlight{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(139,92,246,0.1);border:1px solid var(--border);border-radius:8px;color:var(--accent);font-weight:600;margin-top:8px}
 
-  .admin-grid{display:grid;grid-template-columns:260px 1fr;gap:20px}
-  @media(max-width:900px){.admin-grid{grid-template-columns:1fr}}
-  .admin-tabs{display:flex;flex-direction:column;gap:6px}
-  @media(max-width:900px){.admin-tabs{flex-direction:row;overflow-x:auto}}
-  .admin-tab{padding:12px 16px;border-radius:10px;text-align:left;background:rgba(255,255,255,0.02);border:1px solid var(--border);color:var(--muted);font-size:14px;transition:all .2s;white-space:nowrap}
-  .admin-tab:hover{color:#fff}
-  .admin-tab.active{background:rgba(139,92,246,0.12);color:#fff;border-color:var(--primary)}
-  .admin-panel{display:none}
-  .admin-panel.active{display:block}
-
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-  @media(max-width:600px){.form-row{grid-template-columns:1fr}}
-  .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-  .form-group label{font-size:13px;color:var(--muted)}
-  .input,.select,textarea{background:rgba(9,9,15,0.6);border:1px solid var(--border);padding:10px 14px;border-radius:10px;color:#fff;font-family:inherit;font-size:14px;transition:border-color .2s;width:100%}
-  .input:focus,.select:focus,textarea:focus{outline:none;border-color:var(--primary)}
-  textarea{resize:vertical;min-height:80px;font-family:'JetBrains Mono',monospace;font-size:13px}
-
-  .table{width:100%;border-collapse:collapse;font-size:14px}
-  .table th,.table td{padding:12px;text-align:left;border-bottom:1px solid var(--border)}
-  .table th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:1px}
-  .table tr:hover td{background:rgba(255,255,255,0.02)}
-  .badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.5px}
-  .badge-active{background:rgba(34,197,94,0.15);color:#86efac;border:1px solid rgba(34,197,94,0.3)}
-  .badge-expired{background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.3)}
-  .badge-revoked{background:rgba(251,191,36,0.15);color:#fde68a;border:1px solid rgba(251,191,36,0.3)}
-  .badge-enabled{background:rgba(139,92,246,0.15);color:var(--accent);border:1px solid var(--border)}
-  .badge-disabled{background:rgba(255,255,255,0.05);color:var(--muted);border:1px solid var(--border)}
-
   .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
   .stat{padding:20px;background:rgba(21,21,33,0.6);border:1px solid var(--border);border-radius:14px}
   .stat-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
@@ -163,12 +132,28 @@
   .stat-value.grad{background:linear-gradient(135deg,var(--accent),var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent}
   .stat-value.money{color:#86efac}
 
-  .switch{position:relative;display:inline-block;width:40px;height:22px}
-  .switch input{opacity:0;width:0;height:0}
-  .slider{position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,0.1);border-radius:99px;transition:.2s}
-  .slider:before{content:"";position:absolute;height:16px;width:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
-  input:checked + .slider{background:var(--primary)}
-  input:checked + .slider:before{transform:translateX(18px)}
+  .chart-wrap{position:relative;height:240px;margin-top:16px}
+  .chart-wrap canvas{width:100%;height:100%;display:block}
+  .chart-legend{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .chart-legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+  .owner-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(139,92,246,0.15));border:1px solid rgba(251,191,36,0.3);border-radius:99px;font-size:11px;color:#fde68a;font-weight:600;letter-spacing:.5px}
+
+  .owner-gate{text-align:center;padding:40px}
+  .owner-gate h3{margin-bottom:12px}
+  .owner-gate .secret-input{font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-align:center}
+
+  .table{width:100%;border-collapse:collapse;font-size:14px}
+  .table th,.table td{padding:12px;text-align:left;border-bottom:1px solid var(--border)}
+  .table th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+  .table tr:hover td{background:rgba(255,255,255,0.02)}
+  .badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.5px}
+  .badge-enabled{background:rgba(139,92,246,0.15);color:var(--accent);border:1px solid var(--border)}
+
+  .empty{text-align:center;padding:40px;color:var(--muted)}
+  .flex-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .icon-btn{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);font-size:12px;transition:all .2s}
+  .icon-btn:hover{background:rgba(139,92,246,0.12);border-color:var(--primary)}
 
   .docs-grid{display:grid;grid-template-columns:220px 1fr;gap:24px}
   @media(max-width:820px){.docs-grid{grid-template-columns:1fr}}
@@ -198,45 +183,18 @@
   .toast svg{color:var(--accent)}
   .toast.error{border-color:var(--danger)}
   .toast.error svg{color:#fca5a5}
-
-  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:90;padding:20px}
-  .modal-backdrop.show{display:flex}
-  .modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto}
-  .modal h3{margin-bottom:16px}
-  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
-
-  .empty{text-align:center;padding:40px;color:var(--muted)}
-  .flex-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-  .row-actions{display:flex;gap:6px}
-  .icon-btn{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);font-size:12px;transition:all .2s}
-  .icon-btn:hover{background:rgba(139,92,246,0.12);border-color:var(--primary)}
-
-  /* Revenue chart */
-  .chart-wrap{position:relative;height:240px;margin-top:16px}
-  .chart-wrap canvas{width:100%;height:100%;display:block}
-  .chart-legend{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-  .chart-legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
-
-  .owner-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(139,92,246,0.15));border:1px solid rgba(251,191,36,0.3);border-radius:99px;font-size:11px;color:#fde68a;font-weight:600;letter-spacing:.5px}
-
-  .secret-access{position:fixed;bottom:16px;left:16px;z-index:80;font-size:10px;color:rgba(255,255,255,0.15);font-family:'JetBrains Mono',monospace;user-select:none}
-
-  /* Owner login */
-  .owner-gate{text-align:center;padding:40px}
-  .owner-gate h3{margin-bottom:12px}
-  .owner-gate .secret-input{font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-align:center}
 </style>
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" id="brandLogo">
+    <div class="brand" id="brandLogo">
       <div class="brand-mark">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
       </div>
       <div class="brand-name">FLUX<span>HUB</span></div>
-    </a>
+    </div>
     <div class="nav-links" id="navLinks">
       <a class="nav-link active" data-nav="home">Home</a>
       <a class="nav-link" data-nav="getkey">Get Key</a>
@@ -336,7 +294,6 @@
         <div class="docs-link" data-doc="tasks">Task Types</div>
         <div class="docs-link" data-doc="endpoints">API Endpoints</div>
         <div class="docs-link" data-doc="security">Security</div>
-        <div class="docs-link" data-doc="owner">Owner Dashboard</div>
       </div>
       <div>
         <div class="docs-section active" data-doc="intro">
@@ -393,44 +350,34 @@
             <li>Storage integrity signatures</li>
           </ul>
         </div>
-        <div class="docs-section" data-doc="owner">
-          <h2>Owner Dashboard</h2>
-          <p>The owner dashboard is hidden from regular visitors. Access it via:</p>
-          <ul>
-            <li>URL parameter: <code>?owner=1</code> then click the FLUX HUB logo 5 times</li>
-            <li>Keyboard shortcut: <code>Ctrl + Shift + O</code></li>
-            <li>Then enter your secret owner key</li>
-          </ul>
-          <p>The dashboard tracks revenue from ad views, task completions, and provides full analytics.</p>
-        </div>
       </div>
     </div>
   </div>
 </main>
 
-<!-- OWNER DASHBOARD (hidden page, no nav link) -->
 <main id="page-owner" class="page">
   <div class="container">
     <div id="ownerGate" class="card owner-gate">
-      <h3>🔒 Owner Access</h3>
-      <p style="color:var(--muted);margin-bottom:18px;font-size:14px">Enter your secret owner key to access the revenue dashboard.</p>
-      <div class="form-group" style="max-width:360px;margin:0 auto">
-        <input class="input secret-input" id="ownerKeyInput" placeholder="Enter owner key" type="password" />
+      <h3>🔒 Restricted Access</h3>
+      <p style="color:var(--muted);margin-bottom:18px;font-size:14px">Enter your secret key to continue.</p>
+      <div style="max-width:360px;margin:0 auto">
+        <div style="margin-bottom:14px">
+          <input class="secret-input" id="ownerKeyInput" placeholder="Enter secret key" type="password" style="background:rgba(9,9,15,0.6);border:1px solid var(--border);padding:10px 14px;border-radius:10px;color:#fff;font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-align:center;width:100%" />
+        </div>
+        <button class="btn btn-primary btn-sm" id="ownerLoginBtn" style="width:100%">Unlock</button>
       </div>
-      <button class="btn btn-primary btn-sm" id="ownerLoginBtn" style="margin-top:12px">Unlock Dashboard</button>
-      <p style="color:var(--muted);margin-top:16px;font-size:11px">Default demo key: <code style="color:var(--accent)">flux-owner-2026</code></p>
     </div>
 
     <div id="ownerArea" style="display:none">
       <div class="flex-between">
         <div>
-          <h2 style="margin-bottom:6px">Owner Revenue Dashboard</h2>
+          <h2 style="margin-bottom:6px">Revenue Dashboard</h2>
           <div class="owner-badge">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6l9-4z"/></svg>
-            OWNER MODE · PRIVATE
+            PRIVATE
           </div>
         </div>
-        <button class="btn btn-ghost btn-sm" id="ownerLogoutBtn">Lock Dashboard</button>
+        <button class="btn btn-ghost btn-sm" id="ownerLogoutBtn">Lock</button>
       </div>
 
       <div class="stat-grid" style="margin-top:24px">
@@ -488,67 +435,33 @@
   </div>
 </footer>
 
-<div class="secret-access" id="secretHint"></div>
-
 <div class="toast" id="toast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg">Done</span></div>
-
-<div class="modal-backdrop" id="modal">
-  <div class="modal">
-    <h3 id="modalTitle">Checkpoint</h3>
-    <div id="modalBody"></div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost btn-sm" id="modalCancel">Cancel</button>
-      <button class="btn btn-primary btn-sm" id="modalSave">Save</button>
-    </div>
-  </div>
-</div>
 
 <script>
 /* ============================================================
    FLUX HUB v1.2
-   ------------------------------------------------------------
-   - Fixed false-positive security warnings
-   - Added interactive task types: tiktok, scroll, adwatch,
-     survey, community, youtube, website, custom
-   - Hidden owner revenue dashboard (Ctrl+Shift+O or
-     ?owner=1 + 5 logo clicks)
-   - Revenue tracking per task type
    ============================================================ */
 
-/* ---------- config ---------- */
 window.FLUX_CONFIG = {
   API_BASE: "https://api.yourdomain.com/v1",
   VERIFY_MODE: "client-only",
-  KEY_EXPIRATION_MIN: 600, // 10 hours
+  KEY_EXPIRATION_MIN: 600,
   TIMING_TOLERANCE_MS: 2000,
-  OWNER_KEY: "flux-owner-2026", // Change this to your own secret
-  // Revenue per task type (in USD, demo values)
+  OWNER_KEY: "flux-owner-2026",
   REVENUE_RATES: {
-    tiktok: 0.02,
-    adwatch: 0.05,
-    scroll: 0.01,
-    survey: 0.10,
-    youtube: 0.02,
-    website: 0.005,
-    community: 0.03,
-    custom: 0.01
+    tiktok: 0.02, adwatch: 0.05, scroll: 0.01, survey: 0.10,
+    youtube: 0.02, website: 0.005, community: 0.03, custom: 0.01
   }
 };
 const CFG = window.FLUX_CONFIG;
 
-/* ---------- Security (quiet, no false alarms) ---------- */
 const Security = (() => {
   let breached = false;
   const events = [];
-
   function log(level, msg) {
     events.unshift({ t: Date.now(), level, msg });
     if (events.length > 100) events.pop();
-    // Only update shield on actual breach
-    if (level === "bad") {
-      breached = true;
-      updateShield();
-    }
+    if (level === "bad") { breached = true; updateShield(); }
   }
   function updateShield() {
     const el = document.getElementById("shieldIndicator");
@@ -568,10 +481,8 @@ const Security = (() => {
   }
   async function fingerprint() {
     const parts = [
-      navigator.userAgent || "",
-      screen.width + "x" + screen.height,
-      screen.colorDepth || "",
-      Intl.DateTimeFormat().resolvedOptions().timeZone,
+      navigator.userAgent || "", screen.width + "x" + screen.height,
+      screen.colorDepth || "", Intl.DateTimeFormat().resolvedOptions().timeZone,
       navigator.language
     ];
     try {
@@ -585,57 +496,37 @@ const Security = (() => {
     } catch(e) {}
     return sha256(parts.join("|"));
   }
-  // Storage integrity (only check when needed, don't spam warnings)
   const _SECRET = "flux::sig::v1";
-  async function sign(data) {
-    return sha256(_SECRET + "::" + JSON.stringify(data));
-  }
+  async function sign(data) { return sha256(_SECRET + "::" + JSON.stringify(data)); }
   async function signStorage() {
     const data = { cp: localStorage.getItem("flux_checkpoints") };
     localStorage.setItem("flux_sig", await sign(data));
   }
   async function checkStorage() {
     const stored = localStorage.getItem("flux_sig");
-    if (!stored) return true; // first run, no sig yet
+    if (!stored) return true;
     const data = { cp: localStorage.getItem("flux_checkpoints") };
     const expected = await sign(data);
-    if (expected !== stored) {
-      log("bad", "Storage tampering detected");
-      return false;
-    }
+    if (expected !== stored) { log("bad", "Storage tampering detected"); return false; }
     return true;
   }
   return { log, events, sha256, fingerprint, signStorage, checkStorage, isBreached:()=>breached };
 })();
 
-/* ---------- integration.js (placeholders) ---------- */
 const Integration = {
-  async completeCheckpoint(sessionId, checkpointId, proof, chainHash, elapsedMs, fingerprint) {
-    if (CFG.VERIFY_MODE === "server-verify") {
-      // TODO: POST to CFG.API_BASE + "/checkpoints/complete"
-    }
-    return { success: true };
-  },
-  async generateKey(sessionId, finalChainHash, fingerprint) {
-    if (CFG.VERIFY_MODE === "server-verify") {
-      // TODO: POST to CFG.API_BASE + "/keys/generate"
-    }
-    return null;
-  }
+  async completeCheckpoint() { return { success: true }; },
+  async generateKey() { return null; }
 };
 
-/* ---------- Storage ---------- */
 const Store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("flux_"+k)) ?? d } catch { return d } },
   set(k, v) { localStorage.setItem("flux_"+k, JSON.stringify(v)); Security.signStorage(); },
 };
 
-/* ---------- Revenue tracker ---------- */
 const Revenue = {
   log(type, amount, taskTitle) {
     const entries = Store.get("revenue", []);
     entries.unshift({ t: Date.now(), type, amount, task: taskTitle });
-    // Keep last 500 entries
     Store.set("revenue", entries.slice(0, 500));
   },
   getAll() { return Store.get("revenue", []); },
@@ -678,7 +569,6 @@ const Revenue = {
   }
 };
 
-/* ---------- Seed ---------- */
 function seed() {
   if (!Store.get("seeded")) {
     Store.set("checkpoints", [
@@ -701,7 +591,6 @@ function seed() {
 }
 seed();
 
-/* ---------- Router ---------- */
 const pages = document.querySelectorAll(".page");
 function go(name) {
   pages.forEach(p => p.classList.toggle("active", p.id === "page-"+name));
@@ -713,7 +602,6 @@ function go(name) {
 document.querySelectorAll("[data-nav]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); go(el.dataset.nav); }));
 document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("navLinks").classList.toggle("open"));
 
-/* ---------- Toast ---------- */
 let toastTimer;
 function toast(msg, isError=false) {
   const t = document.getElementById("toast");
@@ -724,7 +612,6 @@ function toast(msg, isError=false) {
   toastTimer = setTimeout(()=>t.classList.remove("show"), 2800);
 }
 
-/* ---------- Helpers ---------- */
 function uuid() {
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
     const r = crypto.getRandomValues(new Uint8Array(1))[0] % 16;
@@ -744,15 +631,11 @@ async function generateUniqueKey(sessionId, chainHash, fingerprint) {
   return "FLUX-" + hex.match(/.{1,4}/g).join("-");
 }
 
-/* ---------- KEY FLOW ---------- */
 let flowSession = null;
 
 async function initKeyFlow() {
   const intact = await Security.checkStorage();
-  if (!intact) {
-    toast("Security violation", true);
-    return;
-  }
+  if (!intact) { toast("Security violation", true); return; }
   const fp = await Security.fingerprint();
   flowSession = {
     id: uuid(), current: 0, completed: [],
@@ -794,22 +677,13 @@ async function renderCheckpoint() {
   }).join("");
   fill.style.width = (flowSession.current / cps.length * 100) + "%";
 
-  if (flowSession.current >= cps.length) {
-    await renderKeyResult();
-    return;
-  }
+  if (flowSession.current >= cps.length) { await renderKeyResult(); return; }
   const cp = cps[flowSession.current];
 
-  // Render based on task type
   let taskHtml = "";
-  if (cp.type === "scroll") {
-    taskHtml = renderScrollTask(cp);
-  } else if (cp.type === "survey") {
-    taskHtml = renderSurveyTask(cp);
-  } else {
-    // Timer-based tasks (tiktok, youtube, adwatch, website, community, custom)
-    taskHtml = renderTimerTask(cp);
-  }
+  if (cp.type === "scroll") taskHtml = renderScrollTask(cp);
+  else if (cp.type === "survey") taskHtml = renderSurveyTask(cp);
+  else taskHtml = renderTimerTask(cp);
 
   container.innerHTML = `
     <div class="card checkpoint-card">
@@ -820,13 +694,11 @@ async function renderCheckpoint() {
     </div>
   `;
 
-  // Initialize task-specific logic
   if (cp.type === "scroll") initScrollTask(cp);
   else if (cp.type === "survey") initSurveyTask(cp);
   else initTimerTask(cp);
 }
 
-/* ---------- TIMER TASK (tiktok, youtube, adwatch, website, community, custom) ---------- */
 function renderTimerTask(cp) {
   const needsOpen = ["tiktok","youtube","adwatch","website","community","custom"].includes(cp.type);
   const openBtn = needsOpen ? `
@@ -879,19 +751,13 @@ function startTimer(seconds, onDone) {
     const remainingMs = (seconds * 1000) - elapsedPerf;
     const pct = Math.min(100, (elapsedPerf / (seconds*1000)) * 100);
     ring.style.setProperty("--pct", pct + "%");
-    if (remainingMs <= 0) {
-      text.textContent = "0";
-      resolved = true;
-      onDone();
-      return;
-    }
+    if (remainingMs <= 0) { text.textContent = "0"; resolved = true; onDone(); return; }
     text.textContent = Math.ceil(remainingMs / 1000);
     setTimeout(tick, 250);
   };
   tick();
 }
 
-/* ---------- SCROLL TASK ---------- */
 function renderScrollTask(cp) {
   return `
     <div class="scroll-task">
@@ -920,8 +786,6 @@ function initScrollTask(cp) {
   let timeMet = false;
   let scrollMet = false;
 
-  // Track scroll on the main window (since iframe cross-origin scroll is restricted,
-  // we use a proxy: user scrolls the main page while viewing the iframe)
   const onScroll = () => {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -940,11 +804,7 @@ function initScrollTask(cp) {
     const elapsed = (performance.now() - startPerf) / 1000;
     const remaining = Math.max(0, cp.wait - elapsed);
     document.getElementById("scrollTime").textContent = Math.ceil(remaining) + "s";
-    if (elapsed >= cp.wait) {
-      timeMet = true;
-      checkReady();
-      return;
-    }
+    if (elapsed >= cp.wait) { timeMet = true; checkReady(); return; }
     setTimeout(tick, 250);
   };
   tick();
@@ -970,7 +830,6 @@ function initScrollTask(cp) {
   });
 }
 
-/* ---------- SURVEY TASK ---------- */
 function renderSurveyTask(cp) {
   const questions = cp.questions || [];
   const qHtml = questions.map((q, i) => `
@@ -1018,7 +877,6 @@ function initSurveyTask(cp) {
   });
 }
 
-/* ---------- Common checkpoint completion ---------- */
 async function completeCheckpointFlow(cp, proof) {
   const elapsed = Date.now() - flowSession.checkpointStart;
   const newChain = await Security.sha256(
@@ -1030,18 +888,14 @@ async function completeCheckpointFlow(cp, proof) {
   flowSession.completed.push({ id: cp.id, elapsed, at: Date.now(), type: cp.type });
   flowSession.chainHash = newChain;
 
-  // Log revenue
   const rate = CFG.REVENUE_RATES[cp.type] || 0;
-  if (rate > 0) {
-    Revenue.log(cp.type, rate, cp.title);
-  }
+  if (rate > 0) Revenue.log(cp.type, rate, cp.title);
 
   logActivity(`Completed: ${cp.title} (${typeLabel(cp.type)})`);
   flowSession.current++;
   renderCheckpoint();
 }
 
-/* ---------- KEY RESULT ---------- */
 async function renderKeyResult() {
   const container = document.getElementById("checkpointContainer");
   const fill = document.getElementById("progressFill");
@@ -1108,43 +962,23 @@ function logActivity(msg) {
 }
 
 /* ============================================================
-   OWNER DASHBOARD (hidden from regular visitors)
-   Access: Ctrl+Shift+O OR ?owner=1 + 5 logo clicks
+   OWNER DASHBOARD — Secret access only
+   Trigger: Click FLUX HUB logo text 5 times rapidly
    ============================================================ */
 let ownerAuthed = sessionStorage.getItem("flux_owner_auth") === "1";
 let logoClicks = 0;
 let logoClickTimer = null;
-const urlParams = new URLSearchParams(window.location.search);
-const ownerMode = urlParams.get("owner") === "1";
 
-// Show hint only in owner mode
-if (ownerMode) {
-  document.getElementById("secretHint").textContent = "hint: click logo 5× or press Ctrl+Shift+O";
-}
-
-// Logo click detection (5 rapid clicks)
 document.getElementById("brandLogo").addEventListener("click", () => {
   logoClicks++;
   clearTimeout(logoClickTimer);
   logoClickTimer = setTimeout(() => { logoClicks = 0; }, 2000);
   if (logoClicks >= 5) {
     logoClicks = 0;
-    openOwnerDashboard();
+    go("owner");
+    if (ownerAuthed) showOwnerArea();
   }
 });
-
-// Keyboard shortcut
-document.addEventListener("keydown", (e) => {
-  if (e.ctrlKey && e.shiftKey && (e.key === "O" || e.key === "o")) {
-    e.preventDefault();
-    openOwnerDashboard();
-  }
-});
-
-function openOwnerDashboard() {
-  go("owner");
-  if (ownerAuthed) showOwnerArea();
-}
 
 document.getElementById("ownerLoginBtn").addEventListener("click", () => {
   const key = document.getElementById("ownerKeyInput").value;
@@ -1152,9 +986,9 @@ document.getElementById("ownerLoginBtn").addEventListener("click", () => {
     ownerAuthed = true;
     sessionStorage.setItem("flux_owner_auth", "1");
     showOwnerArea();
-    toast("Owner access granted");
+    toast("Access granted");
   } else {
-    toast("Invalid owner key", true);
+    toast("Invalid key", true);
   }
 });
 
@@ -1185,7 +1019,6 @@ function renderOwnerDashboard() {
   document.getElementById("revScroll").textContent = (byType.scroll?.count || 0);
   document.getElementById("revSurvey").textContent = (byType.survey?.count || 0);
 
-  // Breakdown
   const typeNames = {
     tiktok:"TikTok", adwatch:"Ad Watch", scroll:"Scroll",
     survey:"Survey", youtube:"YouTube", website:"Website",
@@ -1215,7 +1048,6 @@ function renderOwnerDashboard() {
   }).join("");
   document.getElementById("revBreakdown").innerHTML = breakdownHtml || `<div class="empty">No earnings yet</div>`;
 
-  // Revenue log
   const entries = Revenue.getAll().slice(0, 30);
   document.getElementById("revLog").innerHTML = entries.length
     ? entries.map(e => `
@@ -1226,9 +1058,8 @@ function renderOwnerDashboard() {
         <td style="color:#86efac;font-weight:600">+$${e.amount.toFixed(3)}</td>
       </tr>
     `).join("")
-    : `<tr><td colspan="4" class="empty">No earnings yet. Complete tasks to start tracking revenue.</td></tr>`;
+    : `<tr><td colspan="4" class="empty">No earnings yet.</td></tr>`;
 
-  // Chart
   drawRevenueChart();
 }
 
@@ -1248,7 +1079,6 @@ function drawRevenueChart() {
 
   ctx.clearRect(0, 0, W, H);
 
-  // Grid
   ctx.strokeStyle = "rgba(255,255,255,0.05)";
   ctx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
@@ -1279,7 +1109,6 @@ function drawRevenueChart() {
       ctx.fillRect(x, stackY - h, barW, h);
       stackY -= h;
     });
-    // Label
     ctx.fillStyle = "#A1A1AA";
     ctx.font = "11px Inter, sans-serif";
     ctx.textAlign = "center";
@@ -1287,7 +1116,6 @@ function drawRevenueChart() {
     ctx.fillText(shortLabel, x + barW/2, H - 12);
   });
 
-  // Y-axis labels
   ctx.fillStyle = "#A1A1AA";
   ctx.font = "10px JetBrains Mono, monospace";
   ctx.textAlign = "right";
@@ -1304,7 +1132,6 @@ window.addEventListener("resize", () => {
   }
 });
 
-/* ---------- DOCS NAV ---------- */
 document.querySelectorAll(".docs-link").forEach(l => {
   l.addEventListener("click", () => {
     document.querySelectorAll(".docs-link").forEach(x=>x.classList.remove("active"));
@@ -1314,7 +1141,6 @@ document.querySelectorAll(".docs-link").forEach(l => {
   });
 });
 
-/* ---------- Init ---------- */
 Security.log("ok", "FLUX HUB v1.2 initialized");
 </script>
 </body>
