@@ -1,4 +1,19 @@
-<!DOCTYPE html>
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -205,6 +220,8 @@
   .online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;margin-right:6px;animation:pulse 2s infinite}
   .offline-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#71717a;margin-right:6px}
 
+  .api-key-box{background:rgba(9,9,15,0.6);border:1px solid var(--border);border-radius:10px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:13px;word-break:break-all;color:var(--accent);margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+
   .docs-grid{display:grid;grid-template-columns:220px 1fr;gap:24px}
   @media(max-width:820px){.docs-grid{grid-template-columns:1fr}}
   .docs-nav{display:flex;flex-direction:column;gap:4px}
@@ -265,7 +282,7 @@
 
 <main id="page-home" class="page active">
   <section class="hero">
-    <div class="hero-badge"><span class="dot"></span> Access Verification Platform · v2.0</div>
+    <div class="hero-badge"><span class="dot"></span> Access Verification Platform · v2.1</div>
     <h1>Unlock Your <span class="grad">Potential.</span></h1>
     <p>Flux Hub provides a secure access verification system. Complete interactive tasks to earn your unique access key. No sign-up required — just start and go.</p>
     <div class="hero-actions">
@@ -432,7 +449,7 @@
           <button class="admin-tab active" data-otab="overview">Overview</button>
           <button class="admin-tab" data-otab="visitors">Visitors</button>
           <button class="admin-tab" data-otab="keys">Keys</button>
-          <button class="admin-tab" data-otab="payouts">Payouts</button>
+          <button class="admin-tab" data-otab="api">API Keys</button>
           <button class="admin-tab" data-otab="keygen">Key Generator</button>
           <button class="admin-tab" data-otab="settings">Settings</button>
         </div>
@@ -498,13 +515,43 @@
             </div>
           </div>
 
-          <div class="admin-panel" data-opanel="payouts">
-            <h3>Payout Requests</h3>
-            <div class="card" style="padding:0;overflow:hidden">
-              <table class="table">
-                <thead><tr><th>Visitor</th><th>Amount</th><th>Method</th><th>Requested</th><th>Status</th><th></th></tr></thead>
-                <tbody id="payoutsTable"></tbody>
-              </table>
+          <div class="admin-panel" data-opanel="api">
+            <h3>🔑 API Keys Management</h3>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Generate API keys for external scripts to integrate with FLUX HUB.</p>
+            
+            <div class="card" style="margin-bottom:20px">
+              <h3>Create New API Key</h3>
+              <div class="form-group">
+                <label>Key Name (for identification)</label>
+                <input class="input" id="apiKeyName" placeholder="e.g., Friend's Script, Automation Bot" />
+              </div>
+              <div class="form-group">
+                <label>Permissions</label>
+                <select class="select" id="apiKeyPermissions">
+                  <option value="full">Full Access (read/write everything)</option>
+                  <option value="read">Read Only (view data)</option>
+                  <option value="write">Write Only (create keys, log tasks)</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-sm" id="createApiKeyBtn">Generate API Key</button>
+              
+              <div id="newApiKeyDisplay" style="display:none;margin-top:20px">
+                <div style="font-size:12px;color:var(--muted);margin-bottom:8px">⚠️ Copy this key now. You won't see it again!</div>
+                <div class="api-key-box">
+                  <span id="newApiKeyText"></span>
+                  <button class="icon-btn" id="copyNewApiKeyBtn">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Active API Keys</h3>
+              <div style="max-height:400px;overflow-y:auto">
+                <table class="table">
+                  <thead><tr><th>Name</th><th>Key</th><th>Permissions</th><th>Created</th><th>Last Used</th><th></th></tr></thead>
+                  <tbody id="apiKeysTable"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
@@ -604,7 +651,7 @@
 
 <script>
 /* ============================================================
-   FLUX HUB v2.0 — No Sign-Up, Anonymous Visitor Tracking
+   FLUX HUB v2.1 — With API Key System
    ============================================================ */
 
 const savedSettings = (() => {
@@ -672,10 +719,194 @@ const Store = {
 };
 
 /* ============================================================
-   VISITOR TRACKING — Anonymous, no sign-up
-   Every visitor gets a unique ID + fingerprint
-   You see everything: device, location, activity
+   API KEY SYSTEM — For external scripts
    ============================================================ */
+const APIKeys = {
+  getAll() { return Store.get("api_keys", []); },
+  generate(name, permissions) {
+    const keys = this.getAll();
+    const apiKey = "flux_api_" + Array.from(crypto.getRandomValues(new Uint8Array(32)))
+      .map(b => b.toString(16).padStart(2, '0')).join('');
+    
+    const keyData = {
+      id: "ak_" + uuid().slice(0, 8),
+      name: name,
+      key: apiKey,
+      permissions: permissions,
+      created: Date.now(),
+      lastUsed: null,
+      active: true,
+      usageCount: 0
+    };
+    
+    keys.push(keyData);
+    Store.set("api_keys", keys);
+    return keyData;
+  },
+  validate(apiKey) {
+    const keys = this.getAll();
+    const keyData = keys.find(k => k.key === apiKey && k.active);
+    if (keyData) {
+      keyData.lastUsed = Date.now();
+      keyData.usageCount = (keyData.usageCount || 0) + 1;
+      Store.set("api_keys", keys);
+      return keyData;
+    }
+    return null;
+  },
+  revoke(id) {
+    const keys = this.getAll();
+    const key = keys.find(k => k.id === id);
+    if (key) {
+      key.active = false;
+      Store.set("api_keys", keys);
+    }
+  },
+  delete(id) {
+    const keys = this.getAll().filter(k => k.id !== id);
+    Store.set("api_keys", keys);
+  }
+};
+
+/* ============================================================
+   API ENDPOINTS — Real backend simulation
+   Call these from external scripts using fetch()
+   ============================================================ */
+window.FLUX_API = {
+  // POST /api/visitors/register
+  async registerVisitor(apiKey, visitorData = {}) {
+    const keyData = APIKeys.validate(apiKey);
+    if (!keyData) throw new Error("Invalid API key");
+    if (keyData.permissions === "write") throw new Error("Permission denied");
+
+    const vid = "v_" + Math.random().toString(36).slice(2, 10);
+    const visitors = Store.get("visitors", []);
+    visitors.push({
+      id: vid,
+      fingerprint: visitorData.fingerprint || "api_generated",
+      firstVisit: Date.now(),
+      lastSeen: Date.now(),
+      pageViews: 1,
+      sessionCount: 1,
+      tasksCompleted: 0,
+      keysEarned: 0,
+      device: visitorData.device || "API",
+      location: visitorData.location || "API",
+      screen: visitorData.screen || "unknown",
+      connection: visitorData.connection || "unknown",
+      referrer: visitorData.referrer || "api",
+      userAgent: visitorData.userAgent || "API Script"
+    });
+    Store.set("visitors", visitors);
+    return { visitorId: vid, success: true };
+  },
+
+  // POST /api/keys/generate
+  async generateKey(apiKey, visitorId, durationMin = 600) {
+    const keyData = APIKeys.validate(apiKey);
+    if (!keyData) throw new Error("Invalid API key");
+    if (keyData.permissions === "read") throw new Error("Permission denied");
+
+    const expMin = durationMin || CFG.KEY_EXPIRATION_MIN;
+    const now = Date.now();
+    const expiresAt = new Date(now + expMin * 60000).toISOString();
+    const key = await generateUniqueKey("api_" + uuid(), "api_chain", "api_fp");
+
+    const accessKey = {
+      keyId: "key_api_" + uuid().slice(0, 12),
+      key,
+      expiresAt,
+      issuedAt: new Date(now).toISOString(),
+      ttlSeconds: expMin * 60,
+      fingerprint: "api_generated",
+      sessionId: "api_session",
+      chainHash: "api_generated",
+      status: "active",
+      visitorId: visitorId,
+      used: false,
+      usedAt: null,
+      apiGenerated: true
+    };
+
+    const keys = Store.get("keys", []);
+    keys.push(accessKey);
+    Store.set("keys", keys);
+
+    const visitors = Store.get("visitors", []);
+    const v = visitors.find(x => x.id === visitorId);
+    if (v) { v.keysEarned = (v.keysEarned || 0) + 1; Store.set("visitors", visitors); }
+
+    return { key: accessKey.key, keyId: accessKey.keyId, expiresAt, success: true };
+  },
+
+  // POST /api/keys/verify
+  async verifyKey(apiKey, key) {
+    const keyData = APIKeys.validate(apiKey);
+    if (!keyData) throw new Error("Invalid API key");
+
+    const keys = Store.get("keys", []);
+    const accessKey = keys.find(k => k.key === key);
+    if (!accessKey) return { valid: false, reason: "Key not found" };
+
+    const expired = new Date(accessKey.expiresAt) < new Date();
+    if (expired) return { valid: false, reason: "Key expired" };
+    if (accessKey.used) return { valid: false, reason: "Key already used" };
+    if (accessKey.status === "revoked") return { valid: false, reason: "Key revoked" };
+
+    return {
+      valid: true,
+      keyId: accessKey.keyId,
+      visitorId: accessKey.visitorId,
+      expiresAt: accessKey.expiresAt,
+      ttlSeconds: Math.round((new Date(accessKey.expiresAt) - new Date()) / 1000)
+    };
+  },
+
+  // POST /api/tasks/complete
+  async completeTask(apiKey, visitorId, taskType, taskTitle) {
+    const keyData = APIKeys.validate(apiKey);
+    if (!keyData) throw new Error("Invalid API key");
+    if (keyData.permissions === "read") throw new Error("Permission denied");
+
+    const rate = CFG.REVENUE_RATES[taskType] || 0;
+    if (rate > 0) {
+      const entries = Store.get("revenue", []);
+      entries.unshift({ t: Date.now(), type: taskType, amount: rate, task: taskTitle, visitorId });
+      Store.set("revenue", entries.slice(0, 2000));
+    }
+
+    const visitors = Store.get("visitors", []);
+    const v = visitors.find(x => x.id === visitorId);
+    if (v) { v.tasksCompleted = (v.tasksCompleted || 0) + 1; Store.set("visitors", visitors); }
+
+    return { success: true, earned: rate };
+  },
+
+  // GET /api/visitors
+  async getVisitors(apiKey) {
+    const keyData = APIKeys.validate(apiKey);
+    if (!keyData) throw new Error("Invalid API key");
+    if (keyData.permissions === "write") throw new Error("Permission denied");
+    return Store.get("visitors", []);
+  },
+
+  // GET /api/keys
+  async getKeys(apiKey) {
+    const keyData = APIKeys.validate(apiKey);
+    if (!keyData) throw new Error("Invalid API key");
+    if (keyData.permissions === "write") throw new Error("Permission denied");
+    return Store.get("keys", []);
+  },
+
+  // GET /api/revenue
+  async getRevenue(apiKey) {
+    const keyData = APIKeys.validate(apiKey);
+    if (!keyData) throw new Error("Invalid API key");
+    if (keyData.permissions === "write") throw new Error("Permission denied");
+    return Store.get("revenue", []);
+  }
+};
+
 const Visitors = {
   getCurrent() {
     let vid = localStorage.getItem("flux_visitor_id");
@@ -691,13 +922,11 @@ const Visitors = {
     const visitors = Store.get("visitors", []);
     const existing = visitors.find(v => v.id === vid);
     
-    // Detect device type
     const ua = navigator.userAgent;
     let device = "Desktop";
     if (/mobile/i.test(ua)) device = "Mobile";
     else if (/tablet|ipad/i.test(ua)) device = "Tablet";
     
-    // Detect OS
     let os = "Unknown";
     if (/windows/i.test(ua)) os = "Windows";
     else if (/mac/i.test(ua)) os = "macOS";
@@ -705,27 +934,20 @@ const Visitors = {
     else if (/android/i.test(ua)) os = "Android";
     else if (/iphone|ipad/i.test(ua)) os = "iOS";
     
-    // Detect browser
     let browser = "Unknown";
     if (/chrome/i.test(ua) && !/edg/i.test(ua)) browser = "Chrome";
     else if (/firefox/i.test(ua)) browser = "Firefox";
     else if (/safari/i.test(ua) && !/chrome/i.test(ua)) browser = "Safari";
     else if (/edg/i.test(ua)) browser = "Edge";
     
-    // Detect language/country
     const lang = navigator.language || "en";
     const country = lang.split("-")[1] || "US";
-    
-    // Detect screen
     const screenRes = `${screen.width}x${screen.height}`;
-    
-    // Detect connection
     const conn = navigator.connection ? navigator.connection.effectiveType : "unknown";
 
     if (existing) {
       existing.lastSeen = Date.now();
       existing.pageViews = (existing.pageViews || 0) + 1;
-      existing.sessionCount = (existing.sessionCount || 1);
       existing.device = `${device} · ${os} · ${browser}`;
       existing.location = `${country} (${lang})`;
       existing.screen = screenRes;
@@ -766,21 +988,19 @@ const Visitors = {
   isOnline(vid) {
     const v = this.getById(vid);
     if (!v) return false;
-    return (Date.now() - v.lastSeen) < 5 * 60 * 1000; // 5 min
+    return (Date.now() - v.lastSeen) < 5 * 60 * 1000;
   },
   onlineCount() {
     return this.getAll().filter(v => this.isOnline(v.id)).length;
   }
 };
 
-// Register this visit immediately
 let currentVisitorId = null;
 Visitors.registerVisit().then(vid => {
   currentVisitorId = vid;
   Security.log("ok", `Visitor registered: ${vid}`);
 });
 
-// Heartbeat — update lastSeen every 30s while on site
 setInterval(() => {
   if (currentVisitorId) {
     const visitors = Store.get("visitors", []);
@@ -789,7 +1009,6 @@ setInterval(() => {
   }
 }, 30000);
 
-// Track page navigation
 function trackPageView(pageName) {
   if (!currentVisitorId) return;
   const visitors = Store.get("visitors", []);
@@ -848,23 +1067,6 @@ const Revenue = {
   }
 };
 
-const Payouts = {
-  getAll() { return Store.get("payouts", []); },
-  approve(id) {
-    const payouts = this.getAll();
-    const p = payouts.find(x => x.id === id);
-    if (p) { p.status = "completed"; p.completedAt = Date.now(); Store.set("payouts", payouts); }
-  },
-  reject(id) {
-    const payouts = this.getAll();
-    const p = payouts.find(x => x.id === id);
-    if (p) { p.status = "rejected"; Store.set("payouts", payouts); }
-  },
-  totalPaid() {
-    return this.getAll().filter(p => p.status === "completed").reduce((s,p)=>s+(p.net||p.amount), 0);
-  }
-};
-
 function seed() {
   if (!Store.get("seeded")) {
     Store.set("checkpoints", [
@@ -882,8 +1084,8 @@ function seed() {
     ]);
     Store.set("keys", []);
     Store.set("revenue", []);
-    Store.set("payouts", []);
     Store.set("visitors", []);
+    Store.set("api_keys", []);
     Store.set("seeded", true);
   }
 }
@@ -931,12 +1133,10 @@ async function generateUniqueKey(sessionId, chainHash, fingerprint) {
   return "FLUX-" + hex.match(/.{1,4}/g).join("-");
 }
 
-/* ---------- KEY FLOW (no sign-in) ---------- */
 let flowSession = null;
 
 async function initKeyFlow() {
   if (!currentVisitorId) {
-    // Wait for visitor registration
     setTimeout(initKeyFlow, 100);
     return;
   }
@@ -1336,9 +1536,6 @@ async function renderKeyResult() {
   document.getElementById("regenBtn").addEventListener("click", initKeyFlow);
 }
 
-/* ============================================================
-   OWNER DASHBOARD — Hidden, 5 clicks on logo
-   ============================================================ */
 let ownerAuthed = sessionStorage.getItem("flux_owner_auth") === "1";
 let logoClicks = 0, logoClickTimer = null;
 
@@ -1379,12 +1576,13 @@ document.querySelectorAll(".admin-tab").forEach(t => {
     t.classList.add("active");
     document.querySelector(`[data-opanel="${t.dataset.otab}"]`).classList.add("active");
     if (t.dataset.otab === "settings") loadSettings();
+    if (t.dataset.otab === "api") renderApiKeys();
   });
 });
 
 function renderOwnerDashboard() {
   const gross = Revenue.total();
-  const paid = Payouts.totalPaid();
+  const paid = 0;
   const net = gross - paid;
 
   document.getElementById("netRevenue").textContent = "$" + net.toFixed(2);
@@ -1401,7 +1599,6 @@ function renderOwnerDashboard() {
   document.getElementById("statTasks").textContent = visitors.reduce((s,v)=>s+(v.tasksCompleted||0), 0);
   document.getElementById("statKeys").textContent = Store.get("keys", []).length;
 
-  // Visitors table — THE IMPORTANT ONE
   const visitorsTable = document.getElementById("visitorsTable");
   const sortedVisitors = [...visitors].sort((a,b) => b.lastSeen - a.lastSeen);
   visitorsTable.innerHTML = sortedVisitors.length ? sortedVisitors.map(v => {
@@ -1434,7 +1631,6 @@ function renderOwnerDashboard() {
     `;
   }).join("") : `<tr><td colspan="7" class="empty">No visitors yet</td></tr>`;
 
-  // Keys table
   const keys = Store.get("keys", []);
   const keysTable = document.getElementById("keysTable");
   keysTable.innerHTML = keys.length ? keys.slice().reverse().map(k => {
@@ -1452,27 +1648,6 @@ function renderOwnerDashboard() {
     </tr>`;
   }).join("") : `<tr><td colspan="5" class="empty">No keys</td></tr>`;
 
-  // Payouts table
-  const payouts = Payouts.getAll();
-  const payoutsTable = document.getElementById("payoutsTable");
-  payoutsTable.innerHTML = payouts.length ? payouts.map(p => {
-    const statusBadge = p.status === "completed" ? "badge-success" : (p.status === "rejected" ? "badge-danger" : "badge-warn");
-    return `<tr>
-      <td style="font-size:12px;font-family:'JetBrains Mono',monospace">${escapeHtml(p.visitorId)}</td>
-      <td style="color:#86efac;font-weight:600">$${p.amount.toFixed(2)}</td>
-      <td><span class="badge badge-enabled">${p.method}</span></td>
-      <td style="color:var(--muted);font-size:12px">${new Date(p.requestedAt).toLocaleString()}</td>
-      <td><span class="badge ${statusBadge}">${p.status}</span></td>
-      <td>${p.status === "pending" ? `
-        <div style="display:flex;gap:4px">
-          <button class="icon-btn" onclick="approvePayout('${p.id}')">Approve</button>
-          <button class="icon-btn" onclick="rejectPayout('${p.id}')" style="color:#fca5a5">Reject</button>
-        </div>` : ''}
-      </td>
-    </tr>`;
-  }).join("") : `<tr><td colspan="6" class="empty">No payout requests</td></tr>`;
-
-  // Revenue breakdown
   const byType = Revenue.byType();
   const typeNames = {
     tiktok:"TikTok", adwatch:"Ad Watch", scroll:"Scroll", survey:"Survey",
@@ -1505,138 +1680,62 @@ function renderOwnerDashboard() {
   drawRevenueChart();
 }
 
-window.approvePayout = (id) => { Payouts.approve(id); renderOwnerDashboard(); toast("Payout approved"); };
-window.rejectPayout = (id) => { Payouts.reject(id); renderOwnerDashboard(); toast("Payout rejected"); };
-
-function drawRevenueChart() {
-  const canvas = document.getElementById("revChart");
-  if (!canvas || !canvas.offsetParent) return;
-  const ctx = canvas.getContext("2d");
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.scale(dpr, dpr);
-  const W = rect.width, H = rect.height;
-
-  const buckets = Revenue.dailyBuckets(7);
-  const maxTotal = Math.max(0.01, ...buckets.map(b => b.total));
-
-  ctx.clearRect(0, 0, W, H);
-  ctx.strokeStyle = "rgba(255,255,255,0.05)";
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 4; i++) {
-    const y = (H - 30) * (i/4) + 10;
-    ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(W - 10, y); ctx.stroke();
-  }
-
-  const typeColors = {
-    tiktok:"#8B5CF6", adwatch:"#22c55e", scroll:"#fbbf24", survey:"#ec4899",
-    youtube:"#ef4444", website:"#3b82f6", community:"#06b6d4", custom:"#C4B5FD",
-    image_verify:"#f97316", code_input:"#14b8a6"
-  };
-  const types = Object.keys(typeColors);
-  const barW = (W - 60) / buckets.length * 0.6;
-  const gap = (W - 60) / buckets.length;
-
-  buckets.forEach((b, i) => {
-    const x = 45 + i * gap;
-    let stackY = H - 30;
-    types.forEach(t => {
-      const val = b.byType[t] || 0;
-      if (val <= 0) return;
-      const h = (val / maxTotal) * (H - 50);
-      ctx.fillStyle = typeColors[t];
-      ctx.fillRect(x, stackY - h, barW, h);
-      stackY -= h;
-    });
-    ctx.fillStyle = "#A1A1AA";
-    ctx.font = "11px Inter, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(b.label.split(" ").slice(1).join(" ") || b.label, x + barW/2, H - 12);
-  });
-
-  ctx.fillStyle = "#A1A1AA";
-  ctx.font = "10px JetBrains Mono, monospace";
-  ctx.textAlign = "right";
-  for (let i = 0; i <= 4; i++) {
-    const val = maxTotal * (1 - i/4);
-    const y = (H - 30) * (i/4) + 14;
-    ctx.fillText("$" + val.toFixed(2), 36, y);
-  }
+function renderApiKeys() {
+  const keys = APIKeys.getAll();
+  const table = document.getElementById("apiKeysTable");
+  
+  table.innerHTML = keys.length ? keys.map(k => `
+    <tr>
+      <td>${escapeHtml(k.name)}</td>
+      <td><code style="font-size:10px">${k.key.slice(0, 20)}...</code></td>
+      <td><span class="badge badge-${k.permissions === 'full' ? 'success' : (k.permissions === 'read' ? 'info' : 'warn')}">${k.permissions}</span></td>
+      <td style="color:var(--muted);font-size:12px">${new Date(k.created).toLocaleString()}</td>
+      <td style="color:var(--muted);font-size:12px">${k.lastUsed ? new Date(k.lastUsed).toLocaleString() : 'Never'}<br><span style="font-size:10px">${k.usageCount || 0} calls</span></td>
+      <td>
+        <button class="icon-btn" onclick="copyApiKey('${k.key}')">Copy</button>
+        <button class="icon-btn" onclick="revokeApiKey('${k.id}')" style="color:#fca5a5">Revoke</button>
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="6" class="empty">No API keys yet</td></tr>`;
 }
 
-/* ---------- KEY GENERATOR ---------- */
-let selectedKeyType = "instant";
-document.querySelectorAll(".key-type-option").forEach(opt => {
-  opt.addEventListener("click", () => {
-    document.querySelectorAll(".key-type-option").forEach(o => o.classList.remove("selected"));
-    opt.classList.add("selected");
-    selectedKeyType = opt.dataset.keytype;
-    document.getElementById("boundUserSection").style.display = selectedKeyType === "bound" ? "block" : "none";
-  });
-});
+window.copyApiKey = (key) => {
+  navigator.clipboard.writeText(key);
+  toast("API key copied");
+};
 
-document.getElementById("keyDuration").addEventListener("change", (e) => {
-  document.getElementById("customDurationGroup").style.display = e.target.value === "custom" ? "block" : "none";
-});
+window.revokeApiKey = (id) => {
+  if (confirm("Revoke this API key? It will stop working immediately.")) {
+    APIKeys.revoke(id);
+    renderApiKeys();
+    toast("API key revoked");
+  }
+};
 
-document.getElementById("generateKeyBtn").addEventListener("click", async () => {
-  let boundTo = null;
+document.getElementById("createApiKeyBtn").addEventListener("click", () => {
+  const name = document.getElementById("apiKeyName").value.trim();
+  const permissions = document.getElementById("apiKeyPermissions").value;
   
-  if (selectedKeyType === "bound") {
-    const vid = document.getElementById("keygenVisitor").value.trim();
-    if (!vid) { toast("Enter a visitor ID", true); return; }
-    boundTo = vid;
+  if (!name) {
+    toast("Please enter a key name", true);
+    return;
   }
 
-  const durationSelect = document.getElementById("keyDuration").value;
-  let durationMin;
-  if (durationSelect === "custom") {
-    durationMin = parseInt(document.getElementById("customDuration").value);
-    if (!durationMin || durationMin < 1) { toast("Invalid duration", true); return; }
-  } else {
-    durationMin = parseInt(durationSelect);
-  }
-
-  const expiryInput = document.getElementById("keyExpiry").value;
-  const expiresAt = expiryInput ? new Date(expiryInput).toISOString() : new Date(Date.now() + durationMin * 60000).toISOString();
-
-  const key = await generateUniqueKey("owner_" + uuid(), "owner_chain", "owner_fp");
-  const keyData = {
-    keyId: "key_owner_" + uuid().slice(0,12),
-    key, expiresAt,
-    issuedAt: new Date().toISOString(),
-    ttlSeconds: durationMin * 60,
-    fingerprint: "owner_generated",
-    sessionId: "owner_session",
-    chainHash: "owner_generated",
-    status: "active",
-    visitorId: boundTo,
-    used: false,
-    usedAt: null,
-    ownerGenerated: true
-  };
-
-  const keys = Store.get("keys", []);
-  keys.push(keyData);
-  Store.set("keys", keys);
-
-  document.getElementById("generatedKeyText").textContent = key;
-  const meta = boundTo 
-    ? `🔒 Bound to visitor ${boundTo} · Expires ${new Date(expiresAt).toLocaleString()}`
-    : `⚡ Unbound (anyone can use) · Expires ${new Date(expiresAt).toLocaleString()}`;
-  document.getElementById("generatedKeyMeta").textContent = meta;
-  document.getElementById("generatedKeyDisplay").classList.add("show");
-  toast("Key generated");
+  const keyData = APIKeys.generate(name, permissions);
+  
+  document.getElementById("newApiKeyText").textContent = keyData.key;
+  document.getElementById("newApiKeyDisplay").style.display = "block";
+  document.getElementById("apiKeyName").value = "";
+  
+  renderApiKeys();
+  toast("API key generated");
 });
 
-document.getElementById("copyGeneratedKeyBtn").addEventListener("click", () => {
-  navigator.clipboard.writeText(document.getElementById("generatedKeyText").textContent);
-  toast("Key copied");
+document.getElementById("copyNewApiKeyBtn").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("newApiKeyText").textContent);
+  toast("API key copied");
 });
 
-/* ---------- SETTINGS ---------- */
 function loadSettings() {
   document.getElementById("cfgOwnerKey").value = CFG.OWNER_KEY || "";
   document.getElementById("cfgKeyExpiration").value = CFG.KEY_EXPIRATION_MIN || 600;
@@ -1667,7 +1766,6 @@ document.getElementById("saveSettingsBtn").addEventListener("click", () => {
   toast("Settings saved");
 });
 
-/* ---------- DOCS NAV ---------- */
 document.querySelectorAll(".docs-link").forEach(l => {
   l.addEventListener("click", () => {
     document.querySelectorAll(".docs-link").forEach(x=>x.classList.remove("active"));
@@ -1681,7 +1779,19 @@ window.addEventListener("resize", () => {
   if (document.getElementById("page-owner").classList.contains("active") && ownerAuthed) drawRevenueChart();
 });
 
-Security.log("ok", "FLUX HUB v2.0 initialized — no sign-up mode");
+Security.log("ok", "FLUX HUB v2.1 initialized — API system enabled");
 </script>
 </body>
 </html>
+
+
+              <script>
+                              const apiKey = "flux_api_xxxxx"; // you give them this
+const result = await FLUX_API.generateKey(apiKey, "v_xxx", 600);
+console.log(result.key); // FLUX-XXXX-XXXX-XXXX-XXXX
+
+
+              </script>
+                        </body>
+                        </html>
+                    
