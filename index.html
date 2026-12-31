@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-400-normal.css">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root{
     --primary:#8B5CF6;--secondary:#6D28D9;--bg:#09090F;--card:#151521;--card-2:#1a1a2a;
@@ -35,10 +34,6 @@
   .nav-link{padding:8px 14px;border-radius:10px;color:var(--muted);font-size:14px;font-weight:500;transition:all .2s}
   .nav-link:hover{color:#fff;background:rgba(255,255,255,0.04)}
   .nav-link.active{color:#fff;background:rgba(139,92,246,0.12);border:1px solid var(--border)}
-  .user-chip{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;background:rgba(139,92,246,0.1);border:1px solid var(--border);font-size:12px;color:#fff}
-  .user-chip img{width:24px;height:24px;border-radius:50%}
-  .user-chip button{padding:2px 6px;border-radius:6px;font-size:11px;color:var(--muted)}
-  .user-chip button:hover{color:#fff;background:rgba(255,255,255,0.05)}
   .shield-indicator{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);font-size:11px;color:#86efac;font-weight:600;letter-spacing:.5px}
   .shield-indicator.breach{background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.4);color:#fca5a5}
   .shield-indicator .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
@@ -95,15 +90,6 @@
   .security-banner{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.25);border-radius:12px;margin-bottom:20px;font-size:13px;color:#86efac}
   .security-banner svg{flex-shrink:0}
 
-  .signin-box{background:rgba(21,21,33,0.7);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;padding:40px 32px;text-align:center;max-width:480px;margin:0 auto}
-  .signin-box h2{font-size:24px;margin-bottom:10px}
-  .signin-box p{color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.6}
-  .google-btn-wrap{display:flex;justify-content:center;margin:20px 0}
-  .signin-features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;text-align:left}
-  .signin-features div{padding:10px;background:rgba(255,255,255,0.02);border-radius:8px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
-  .signin-features div svg{flex-shrink:0;color:var(--accent);margin-top:1px}
-  @media(max-width:500px){.signin-features{grid-template-columns:1fr}}
-
   .checkpoint-card{padding:32px}
   .checkpoint-type{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(139,92,246,0.12);border:1px solid var(--border);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
   .checkpoint-card h2{font-size:26px;margin-bottom:10px}
@@ -140,7 +126,6 @@
   .key-meta{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.8}
   .key-meta code{color:var(--accent)}
   .expiration-highlight{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(139,92,246,0.1);border:1px solid var(--border);border-radius:8px;color:var(--accent);font-weight:600;margin-top:8px}
-  .bound-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:8px;color:#fde68a;font-size:11px;margin-top:8px}
 
   .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
   .stat{padding:20px;background:rgba(21,21,33,0.6);border:1px solid var(--border);border-radius:14px}
@@ -202,11 +187,11 @@
   .generated-key-display{background:rgba(9,9,15,0.6);border:1px solid var(--primary);border-radius:12px;padding:16px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:14px;word-break:break-all;color:var(--accent);display:none}
   .generated-key-display.show{display:block}
 
-  .user-row{display:flex;align-items:center;gap:12px}
-  .user-row img{width:32px;height:32px;border-radius:50%}
-  .user-row .info{display:flex;flex-direction:column}
-  .user-row .name{font-size:13px;font-weight:600}
-  .user-row .email{font-size:11px;color:var(--muted)}
+  .visitor-row{display:flex;align-items:center;gap:12px}
+  .visitor-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+  .visitor-info{display:flex;flex-direction:column}
+  .visitor-id{font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace;color:var(--accent)}
+  .visitor-meta{font-size:11px;color:var(--muted)}
 
   .key-type-selector{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
   .key-type-option{padding:16px;background:rgba(255,255,255,0.02);border:2px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s;text-align:center}
@@ -216,6 +201,9 @@
   .key-type-option .title{font-size:14px;font-weight:600;margin-bottom:4px}
   .key-type-option .desc{font-size:11px;color:var(--muted);line-height:1.4}
   @media(max-width:500px){.key-type-selector{grid-template-columns:1fr}}
+
+  .online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;margin-right:6px;animation:pulse 2s infinite}
+  .offline-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#71717a;margin-right:6px}
 
   .docs-grid{display:grid;grid-template-columns:220px 1fr;gap:24px}
   @media(max-width:820px){.docs-grid{grid-template-columns:1fr}}
@@ -264,7 +252,6 @@
       <a class="nav-link active" data-nav="home">Home</a>
       <a class="nav-link" data-nav="getkey">Get Key</a>
       <a class="nav-link" data-nav="docs">Documentation</a>
-      <div id="userChipSlot"></div>
     </div>
     <div class="shield-indicator" id="shieldIndicator" title="Security status">
       <span class="dot"></span>
@@ -278,9 +265,9 @@
 
 <main id="page-home" class="page active">
   <section class="hero">
-    <div class="hero-badge"><span class="dot"></span> Access Verification Platform · v1.6</div>
+    <div class="hero-badge"><span class="dot"></span> Access Verification Platform · v2.0</div>
     <h1>Unlock Your <span class="grad">Potential.</span></h1>
-    <p>Flux Hub provides a secure access verification system. Complete interactive tasks to earn your unique access key. One key per user, bound to your account.</p>
+    <p>Flux Hub provides a secure access verification system. Complete interactive tasks to earn your unique access key. No sign-up required — just start and go.</p>
     <div class="hero-actions">
       <button class="btn btn-primary" data-nav="getkey">
         GET YOUR KEY
@@ -293,13 +280,13 @@
   <section class="container">
     <div class="section-title">
       <h2>How It Works</h2>
-      <p>Simple, secure, and verified. Complete tasks to unlock your access.</p>
+      <p>Simple, secure, and verified. No sign-up needed — just complete tasks to unlock your access.</p>
     </div>
     <div class="features">
       <div class="feature">
-        <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-        <h3>Secure Sign-In</h3>
-        <p>Sign in with your Google account. One account per user for security.</p>
+        <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Instant Access</h3>
+        <p>No sign-up required. Just click "Get Key" and start completing tasks immediately.</p>
       </div>
       <div class="feature">
         <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6l9-4z"/></svg></div>
@@ -309,7 +296,7 @@
       <div class="feature">
         <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
         <h3>Earn Your Key</h3>
-        <p>Receive a unique access key bound to your account. One-time use only.</p>
+        <p>Receive a unique access key. One-time use only, bound to your session.</p>
       </div>
       <div class="feature">
         <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
@@ -334,30 +321,16 @@
   <div class="container">
     <div class="section-title">
       <h2>Get Your Access Key</h2>
-      <p>Sign in with Google, complete tasks, and receive your unique access key.</p>
+      <p>Complete tasks and receive your unique access key. No sign-up required.</p>
     </div>
     <div class="flow-wrap">
-      <div id="signinGate" class="signin-box">
-        <h2>Sign in to Continue</h2>
-        <p>You need a Google account to start. Your key will be bound to your account for security.</p>
-        <div class="google-btn-wrap" id="googleBtnWrap"></div>
-        <div class="signin-features">
-          <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> One account per user</div>
-          <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Keys bound to you</div>
-          <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Secure verification</div>
-          <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Time-limited access</div>
-        </div>
+      <div class="security-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div><strong>Session protected.</strong> Your session is anonymous and secured with hash chaining.</div>
       </div>
-
-      <div id="taskFlowArea" style="display:none">
-        <div class="security-banner">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <div><strong>Session protected.</strong> Signed in as <span id="signedInAs"></span> · Key bound to your account.</div>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <div class="step-indicator" id="stepIndicator"></div>
-        <div id="checkpointContainer"></div>
-      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="step-indicator" id="stepIndicator"></div>
+      <div id="checkpointContainer"></div>
     </div>
   </div>
 </main>
@@ -378,13 +351,13 @@
       <div>
         <div class="docs-section active" data-doc="intro">
           <h2>Introduction</h2>
-          <p>FLUX HUB is a secure access verification platform. Users sign in with Google, complete interactive tasks, and receive time-limited access keys bound to their account.</p>
+          <p>FLUX HUB is a secure access verification platform. Users complete interactive tasks and receive time-limited access keys. No sign-up required — just visit and start.</p>
           <h3>How it works</h3>
           <ul>
-            <li>User signs in with Google (one account per person)</li>
-            <li>Completes checkpoint tasks (watch videos, scroll, surveys)</li>
-            <li>Receives a one-time-use access key bound to their account</li>
-            <li>Key is valid for 10 hours and cannot be shared</li>
+            <li>Visit the site — no account needed</li>
+            <li>Complete checkpoint tasks (watch videos, scroll, surveys)</li>
+            <li>Receive a one-time-use access key</li>
+            <li>Key is valid for 10 hours and auto-expires</li>
           </ul>
         </div>
         <div class="docs-section" data-doc="tasks">
@@ -400,31 +373,25 @@
         </div>
         <div class="docs-section" data-doc="endpoints">
           <h2>API Endpoints</h2>
-          <pre class="code"><span class="c">// POST /api/auth/google</span>
-{ <span class="s">"credential"</span>: <span class="s">"google-jwt-token"</span> }
-<span class="c">// Response: { userId, email, name }</span>
-
-<span class="c">// POST /api/checkpoints/complete</span>
+          <pre class="code"><span class="c">// POST /api/checkpoints/complete</span>
 {
-  <span class="s">"userId"</span>: <span class="s">"google-sub-123"</span>,
+  <span class="s">"visitorId"</span>: <span class="s">"v_xxx"</span>,
   <span class="s">"sessionId"</span>: <span class="s">"uuid"</span>,
   <span class="s">"checkpointId"</span>: <span class="s">"cp_01"</span>,
   <span class="s">"proof"</span>: { ... }
 }
 
 <span class="c">// POST /api/keys/generate</span>
-{ <span class="s">"userId"</span>: <span class="s">"..."</span>, <span class="s">"durationMin"</span>: <span class="k">600</span> }
-<span class="c">// Key is bound to userId, one-time use</span>
+{ <span class="s">"visitorId"</span>: <span class="s">"..."</span>, <span class="s">"durationMin"</span>: <span class="k">600</span> }
 
 <span class="c">// POST /api/keys/verify</span>
-{ <span class="s">"key"</span>: <span class="s">"FLUX-..."</span>, <span class="s">"userId"</span>: <span class="s">"..."</span> }
-<span class="c">// Checks: valid, not expired, bound to userId, not used</span></pre>
+{ <span class="s">"key"</span>: <span class="s">"FLUX-..."</span> }</pre>
         </div>
         <div class="docs-section" data-doc="security">
           <h2>Security</h2>
           <ul>
-            <li>Google OAuth — verified user identity</li>
-            <li>One-time-use keys bound to Google account</li>
+            <li>Anonymous visitor tracking with fingerprinting</li>
+            <li>One-time-use keys</li>
             <li>SHA-256 hash-chained session state</li>
             <li>Timing validation per checkpoint</li>
             <li>Browser fingerprint binding</li>
@@ -463,10 +430,11 @@
       <div class="admin-grid" style="margin-top:24px">
         <div class="admin-tabs">
           <button class="admin-tab active" data-otab="overview">Overview</button>
-          <button class="admin-tab" data-otab="users">Users</button>
+          <button class="admin-tab" data-otab="visitors">Visitors</button>
           <button class="admin-tab" data-otab="keys">Keys</button>
           <button class="admin-tab" data-otab="payouts">Payouts</button>
           <button class="admin-tab" data-otab="keygen">Key Generator</button>
+          <button class="admin-tab" data-otab="settings">Settings</button>
         </div>
 
         <div>
@@ -485,10 +453,10 @@
             </div>
 
             <div class="stat-grid">
-              <div class="stat"><div class="stat-label">Total Users</div><div class="stat-value grad" id="statUsers">0</div></div>
-              <div class="stat"><div class="stat-label">Activated</div><div class="stat-value grad" id="statActivated">0</div></div>
-              <div class="stat"><div class="stat-label">TikTok Views</div><div class="stat-value grad" id="revTiktok">0</div></div>
-              <div class="stat"><div class="stat-label">Ad Watches</div><div class="stat-value grad" id="revAds">0</div></div>
+              <div class="stat"><div class="stat-label">Total Visitors</div><div class="stat-value grad" id="statVisitors">0</div></div>
+              <div class="stat"><div class="stat-label">Online Now</div><div class="stat-value grad" id="statOnline">0</div></div>
+              <div class="stat"><div class="stat-label">Completed Tasks</div><div class="stat-value grad" id="statTasks">0</div></div>
+              <div class="stat"><div class="stat-label">Keys Generated</div><div class="stat-value grad" id="statKeys">0</div></div>
             </div>
 
             <div class="card" style="margin-bottom:20px">
@@ -509,12 +477,13 @@
             </div>
           </div>
 
-          <div class="admin-panel" data-opanel="users">
-            <h3>Registered Users</h3>
+          <div class="admin-panel" data-opanel="visitors">
+            <h3>All Visitors</h3>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Every person who has visited the site. You can see their device, location, and activity.</p>
             <div class="card" style="padding:0;overflow:hidden">
               <table class="table">
-                <thead><tr><th>User</th><th>Signed Up</th><th>Activated</th><th>Keys Used</th><th>Earned</th><th>Status</th></tr></thead>
-                <tbody id="usersTable"></tbody>
+                <thead><tr><th>Visitor</th><th>Device</th><th>Location</th><th>First Visit</th><th>Last Seen</th><th>Tasks Done</th><th>Status</th></tr></thead>
+                <tbody id="visitorsTable"></tbody>
               </table>
             </div>
           </div>
@@ -523,7 +492,7 @@
             <h3>All Keys</h3>
             <div class="card" style="padding:0;overflow:hidden">
               <table class="table">
-                <thead><tr><th>Key</th><th>Bound To</th><th>Issued</th><th>Expires</th><th>Status</th></tr></thead>
+                <thead><tr><th>Key</th><th>Visitor</th><th>Issued</th><th>Expires</th><th>Status</th></tr></thead>
                 <tbody id="keysTable"></tbody>
               </table>
             </div>
@@ -533,7 +502,7 @@
             <h3>Payout Requests</h3>
             <div class="card" style="padding:0;overflow:hidden">
               <table class="table">
-                <thead><tr><th>User</th><th>Amount</th><th>Method</th><th>Requested</th><th>Status</th><th></th></tr></thead>
+                <thead><tr><th>Visitor</th><th>Amount</th><th>Method</th><th>Requested</th><th>Status</th><th></th></tr></thead>
                 <tbody id="payoutsTable"></tbody>
               </table>
             </div>
@@ -548,19 +517,19 @@
                 <div class="key-type-option selected" data-keytype="instant">
                   <div class="icon">⚡</div>
                   <div class="title">Instant Key</div>
-                  <div class="desc">Generate immediately without binding to a user. Anyone can use it.</div>
+                  <div class="desc">Generate immediately. Anyone can use it.</div>
                 </div>
                 <div class="key-type-option" data-keytype="bound">
                   <div class="icon">🔒</div>
-                  <div class="title">Bind to User</div>
-                  <div class="desc">Bind key to a specific Gmail account. Only that user can use it.</div>
+                  <div class="title">Bind to Visitor</div>
+                  <div class="desc">Lock to a specific visitor ID.</div>
                 </div>
               </div>
 
               <div id="boundUserSection" style="display:none">
                 <div class="form-group">
-                  <label>Bind to User (Gmail)</label>
-                  <input class="input" id="keygenUser" placeholder="user@gmail.com" />
+                  <label>Bind to Visitor ID</label>
+                  <input class="input" id="keygenVisitor" placeholder="v_xxxxxxxx" />
                 </div>
               </div>
 
@@ -582,7 +551,7 @@
                 </div>
               </div>
               <div class="form-group">
-                <label>Expiry Date (optional, defaults to duration from now)</label>
+                <label>Expiry Date (optional)</label>
                 <input class="input" type="datetime-local" id="keyExpiry" />
               </div>
               <button class="btn btn-primary btn-sm" id="generateKeyBtn">Generate Key</button>
@@ -592,6 +561,26 @@
                 <div style="font-size:11px;color:var(--muted);margin-bottom:8px" id="generatedKeyMeta"></div>
                 <button class="icon-btn" id="copyGeneratedKeyBtn">Copy Key</button>
               </div>
+            </div>
+          </div>
+
+          <div class="admin-panel" data-opanel="settings">
+            <div class="card">
+              <h3>⚙️ Settings</h3>
+              <div class="form-group">
+                <label>Owner Secret Key</label>
+                <input class="input" id="cfgOwnerKey" type="password" />
+                <div style="font-size:11px;color:var(--muted);margin-top:4px">The secret key used to access this dashboard (5 clicks on logo).</div>
+              </div>
+              <div class="form-group">
+                <label>Default Key Expiration (minutes)</label>
+                <input class="input" type="number" id="cfgKeyExpiration" min="1" />
+              </div>
+              <div class="form-group">
+                <label>API Base URL</label>
+                <input class="input" id="cfgApiUrl" placeholder="https://api.yourdomain.com/v1" />
+              </div>
+              <button class="btn btn-primary btn-sm" id="saveSettingsBtn">Save Settings</button>
             </div>
           </div>
         </div>
@@ -614,13 +603,20 @@
 <div class="toast" id="toast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg">Done</span></div>
 
 <script>
+/* ============================================================
+   FLUX HUB v2.0 — No Sign-Up, Anonymous Visitor Tracking
+   ============================================================ */
+
+const savedSettings = (() => {
+  try { return JSON.parse(localStorage.getItem("flux_settings")) || {}; }
+  catch { return {}; }
+})();
+
 window.FLUX_CONFIG = {
-  API_BASE: "https://api.yourdomain.com/v1",
-  VERIFY_MODE: "client-only",
-  KEY_EXPIRATION_MIN: 600,
+  API_BASE: savedSettings.apiUrl || "https://api.yourdomain.com/v1",
+  KEY_EXPIRATION_MIN: savedSettings.keyExpiration || 600,
   TIMING_TOLERANCE_MS: 2000,
-  OWNER_KEY: "flux-owner-2026",
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+  OWNER_KEY: savedSettings.ownerKey || "flux-owner-2026",
   REVENUE_RATES: {
     tiktok: 0.028, adwatch: 0.075, scroll: 0.015, survey: 0.25,
     youtube: 0.065, website: 0.008, community: 0.035,
@@ -654,7 +650,7 @@ const Security = (() => {
     const parts = [
       navigator.userAgent || "", screen.width + "x" + screen.height,
       screen.colorDepth || "", Intl.DateTimeFormat().resolvedOptions().timeZone,
-      navigator.language
+      navigator.language, (navigator.hardwareConcurrency || "")
     ];
     try {
       const c = document.createElement("canvas");
@@ -667,162 +663,150 @@ const Security = (() => {
     } catch(e) {}
     return sha256(parts.join("|"));
   }
-  const _SECRET = "flux::sig::v1";
-  async function sign(data) { return sha256(_SECRET + "::" + JSON.stringify(data)); }
-  async function signStorage() {
-    const data = { cp: localStorage.getItem("flux_checkpoints"), u: localStorage.getItem("flux_users") };
-    localStorage.setItem("flux_sig", await sign(data));
-  }
-  async function checkStorage() {
-    const stored = localStorage.getItem("flux_sig");
-    if (!stored) return true;
-    const data = { cp: localStorage.getItem("flux_checkpoints"), u: localStorage.getItem("flux_users") };
-    const expected = await sign(data);
-    if (expected !== stored) { log("bad", "Storage tampering detected"); return false; }
-    return true;
-  }
-  return { log, events, sha256, fingerprint, signStorage, checkStorage, isBreached:()=>breached };
+  return { log, events, sha256, fingerprint, isBreached:()=>breached };
 })();
 
 const Store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("flux_"+k)) ?? d } catch { return d } },
-  set(k, v) { localStorage.setItem("flux_"+k, JSON.stringify(v)); Security.signStorage(); },
+  set(k, v) { localStorage.setItem("flux_"+k, JSON.stringify(v)); },
 };
 
-const Users = {
-  getAll() { return Store.get("users", []); },
-  getByEmail(email) { return this.getAll().find(u => u.email === email); },
-  getBySub(sub) { return this.getAll().find(u => u.sub === sub); },
+/* ============================================================
+   VISITOR TRACKING — Anonymous, no sign-up
+   Every visitor gets a unique ID + fingerprint
+   You see everything: device, location, activity
+   ============================================================ */
+const Visitors = {
   getCurrent() {
-    const sub = sessionStorage.getItem("flux_current_user");
-    return sub ? this.getBySub(sub) : null;
-  },
-  setCurrent(sub) { sessionStorage.setItem("flux_current_user", sub); },
-  clearCurrent() { sessionStorage.removeItem("flux_current_user"); },
-  upsert(profile) {
-    const users = this.getAll();
-    const existing = users.find(u => u.sub === profile.sub);
-    if (existing) {
-      Object.assign(existing, profile, { lastSeen: Date.now() });
-    } else {
-      users.push({ ...profile, joinedAt: Date.now(), lastSeen: Date.now(), activated: false, keysUsed: 0, earned: 0 });
+    let vid = localStorage.getItem("flux_visitor_id");
+    if (!vid) {
+      vid = "v_" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("flux_visitor_id", vid);
     }
-    Store.set("users", users);
-    return this.getBySub(profile.sub);
+    return vid;
   },
-  markActivated(sub) {
-    const users = this.getAll();
-    const u = users.find(x => x.sub === sub);
-    if (u) { u.activated = true; u.activatedAt = Date.now(); Store.set("users", users); }
+  async registerVisit() {
+    const vid = this.getCurrent();
+    const fp = await Security.fingerprint();
+    const visitors = Store.get("visitors", []);
+    const existing = visitors.find(v => v.id === vid);
+    
+    // Detect device type
+    const ua = navigator.userAgent;
+    let device = "Desktop";
+    if (/mobile/i.test(ua)) device = "Mobile";
+    else if (/tablet|ipad/i.test(ua)) device = "Tablet";
+    
+    // Detect OS
+    let os = "Unknown";
+    if (/windows/i.test(ua)) os = "Windows";
+    else if (/mac/i.test(ua)) os = "macOS";
+    else if (/linux/i.test(ua)) os = "Linux";
+    else if (/android/i.test(ua)) os = "Android";
+    else if (/iphone|ipad/i.test(ua)) os = "iOS";
+    
+    // Detect browser
+    let browser = "Unknown";
+    if (/chrome/i.test(ua) && !/edg/i.test(ua)) browser = "Chrome";
+    else if (/firefox/i.test(ua)) browser = "Firefox";
+    else if (/safari/i.test(ua) && !/chrome/i.test(ua)) browser = "Safari";
+    else if (/edg/i.test(ua)) browser = "Edge";
+    
+    // Detect language/country
+    const lang = navigator.language || "en";
+    const country = lang.split("-")[1] || "US";
+    
+    // Detect screen
+    const screenRes = `${screen.width}x${screen.height}`;
+    
+    // Detect connection
+    const conn = navigator.connection ? navigator.connection.effectiveType : "unknown";
+
+    if (existing) {
+      existing.lastSeen = Date.now();
+      existing.pageViews = (existing.pageViews || 0) + 1;
+      existing.sessionCount = (existing.sessionCount || 1);
+      existing.device = `${device} · ${os} · ${browser}`;
+      existing.location = `${country} (${lang})`;
+      existing.screen = screenRes;
+      existing.connection = conn;
+    } else {
+      visitors.push({
+        id: vid,
+        fingerprint: fp.slice(0, 16),
+        firstVisit: Date.now(),
+        lastSeen: Date.now(),
+        pageViews: 1,
+        sessionCount: 1,
+        tasksCompleted: 0,
+        keysEarned: 0,
+        device: `${device} · ${os} · ${browser}`,
+        location: `${country} (${lang})`,
+        screen: screenRes,
+        connection: conn,
+        referrer: document.referrer || "direct",
+        userAgent: ua.slice(0, 120)
+      });
+    }
+    Store.set("visitors", visitors);
+    return vid;
   },
-  addEarning(sub, amount) {
-    const users = this.getAll();
-    const u = users.find(x => x.sub === sub);
-    if (u) { u.earned = (u.earned || 0) + amount; Store.set("users", users); }
+  getAll() { return Store.get("visitors", []); },
+  getById(vid) { return this.getAll().find(v => v.id === vid); },
+  incrementTasks(vid) {
+    const visitors = this.getAll();
+    const v = visitors.find(x => x.id === vid);
+    if (v) { v.tasksCompleted = (v.tasksCompleted || 0) + 1; Store.set("visitors", visitors); }
   },
-  incrementKeysUsed(sub) {
-    const users = this.getAll();
-    const u = users.find(x => x.sub === sub);
-    if (u) { u.keysUsed = (u.keysUsed || 0) + 1; Store.set("users", users); }
+  incrementKeys(vid) {
+    const visitors = this.getAll();
+    const v = visitors.find(x => x.id === vid);
+    if (v) { v.keysEarned = (v.keysEarned || 0) + 1; Store.set("visitors", visitors); }
+  },
+  isOnline(vid) {
+    const v = this.getById(vid);
+    if (!v) return false;
+    return (Date.now() - v.lastSeen) < 5 * 60 * 1000; // 5 min
+  },
+  onlineCount() {
+    return this.getAll().filter(v => this.isOnline(v.id)).length;
   }
 };
 
-function initGoogleSignin() {
-  const wrap = document.getElementById("googleBtnWrap");
-  if (!wrap) return;
+// Register this visit immediately
+let currentVisitorId = null;
+Visitors.registerVisit().then(vid => {
+  currentVisitorId = vid;
+  Security.log("ok", `Visitor registered: ${vid}`);
+});
 
-  if (typeof google === "undefined" || CFG.GOOGLE_CLIENT_ID.includes("YOUR_GOOGLE_CLIENT_ID")) {
-    wrap.innerHTML = `
-      <div style="padding:20px;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.3);border-radius:10px;font-size:12px;color:#fde68a;max-width:400px">
-        <strong>⚠ Demo Mode</strong><br>
-        Google Sign-In requires a real Client ID. For demo, click below to simulate sign-in.
-        <button class="btn btn-primary btn-sm" id="demoSignInBtn" style="margin-top:12px;width:100%">Sign in with Google (Demo)</button>
-      </div>
-    `;
-    document.getElementById("demoSignInBtn").addEventListener("click", () => {
-      const demoProfile = {
-        sub: "demo_" + Math.random().toString(36).slice(2, 12),
-        email: "demo.user@gmail.com",
-        name: "Demo User",
-        picture: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#8B5CF6"/><text x="50" y="62" font-size="45" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold">D</text></svg>')
-      };
-      handleGoogleCredential(demoProfile);
-    });
-    return;
+// Heartbeat — update lastSeen every 30s while on site
+setInterval(() => {
+  if (currentVisitorId) {
+    const visitors = Store.get("visitors", []);
+    const v = visitors.find(x => x.id === currentVisitorId);
+    if (v) { v.lastSeen = Date.now(); Store.set("visitors", visitors); }
   }
+}, 30000);
 
-  google.accounts.id.initialize({
-    client_id: CFG.GOOGLE_CLIENT_ID,
-    callback: handleGoogleResponse
-  });
-  google.accounts.id.renderButton(wrap, {
-    theme: "filled_black",
-    size: "large",
-    shape: "pill",
-    text: "signin_with",
-    width: 320
-  });
-}
-
-function handleGoogleResponse(response) {
-  try {
-    const payload = JSON.parse(atob(response.credential.split(".")[1]));
-    const profile = {
-      sub: payload.sub,
-      email: payload.email,
-      name: payload.name,
-      picture: payload.picture
-    };
-    handleGoogleCredential(profile);
-  } catch (e) {
-    toast("Sign-in failed", true);
+// Track page navigation
+function trackPageView(pageName) {
+  if (!currentVisitorId) return;
+  const visitors = Store.get("visitors", []);
+  const v = visitors.find(x => x.id === currentVisitorId);
+  if (v) {
+    v.pageViews = (v.pageViews || 0) + 1;
+    v.lastPage = pageName;
+    v.lastSeen = Date.now();
+    Store.set("visitors", visitors);
   }
-}
-
-function handleGoogleCredential(profile) {
-  const existingUser = Users.getBySub(profile.sub);
-  if (existingUser) {
-    const activeKeys = Store.get("keys", []).filter(k =>
-      k.boundTo === profile.email && k.status === "active" && new Date(k.expiresAt) > new Date() && !k.used
-    );
-    if (activeKeys.length > 0) {
-      toast("You already have an active key. Use it first.");
-      return;
-    }
-  }
-
-  const user = Users.upsert(profile);
-  Users.setCurrent(profile.sub);
-  renderUserChip();
-  toast(`Welcome, ${profile.name.split(" ")[0]}!`);
-  startTaskFlow();
-}
-
-function renderUserChip() {
-  const slot = document.getElementById("userChipSlot");
-  const user = Users.getCurrent();
-  if (!user) { slot.innerHTML = ""; return; }
-  slot.innerHTML = `
-    <div class="user-chip">
-      <img src="${user.picture}" alt="" />
-      <span>${user.name.split(" ")[0]}</span>
-      <button id="signOutBtn" title="Sign out">✕</button>
-    </div>
-  `;
-  document.getElementById("signOutBtn").addEventListener("click", () => {
-    Users.clearCurrent();
-    renderUserChip();
-    document.getElementById("signinGate").style.display = "block";
-    document.getElementById("taskFlowArea").style.display = "none";
-    toast("Signed out");
-  });
 }
 
 const Revenue = {
-  log(type, amount, taskTitle, userId) {
+  log(type, amount, taskTitle, visitorId) {
     const entries = Store.get("revenue", []);
-    entries.unshift({ t: Date.now(), type, amount, task: taskTitle, userId });
-    Store.set("revenue", entries.slice(0, 1000));
+    entries.unshift({ t: Date.now(), type, amount, task: taskTitle, visitorId });
+    Store.set("revenue", entries.slice(0, 2000));
   },
   getAll() { return Store.get("revenue", []); },
   total() { return this.getAll().reduce((s,e)=>s+e.amount, 0); },
@@ -866,20 +850,6 @@ const Revenue = {
 
 const Payouts = {
   getAll() { return Store.get("payouts", []); },
-  request(userId, userEmail, amount, method, details) {
-    const payouts = this.getAll();
-    const fee = CFG.PAYOUT_FEES[method] || 0;
-    const net = amount * (1 - fee);
-    payouts.unshift({
-      id: "po_" + uuid().slice(0,8),
-      userId, userEmail, amount, method, details,
-      fee: amount * fee, net,
-      status: "pending",
-      requestedAt: Date.now()
-    });
-    Store.set("payouts", payouts);
-    return payouts[0];
-  },
   approve(id) {
     const payouts = this.getAll();
     const p = payouts.find(x => x.id === id);
@@ -891,7 +861,7 @@ const Payouts = {
     if (p) { p.status = "rejected"; Store.set("payouts", payouts); }
   },
   totalPaid() {
-    return this.getAll().filter(p => p.status === "completed").reduce((s,p)=>s+p.net, 0);
+    return this.getAll().filter(p => p.status === "completed").reduce((s,p)=>s+(p.net||p.amount), 0);
   }
 };
 
@@ -913,9 +883,8 @@ function seed() {
     Store.set("keys", []);
     Store.set("revenue", []);
     Store.set("payouts", []);
-    Store.set("users", []);
+    Store.set("visitors", []);
     Store.set("seeded", true);
-    Security.signStorage();
   }
 }
 seed();
@@ -926,7 +895,8 @@ function go(name) {
   document.querySelectorAll(".nav-link").forEach(l => l.classList.toggle("active", l.dataset.nav===name));
   window.scrollTo({top:0,behavior:"smooth"});
   document.getElementById("navLinks").classList.remove("open");
-  if (name === "getkey") initGetKeyPage();
+  trackPageView(name);
+  if (name === "getkey") initKeyFlow();
   if (name === "owner" && ownerAuthed) renderOwnerDashboard();
 }
 document.querySelectorAll("[data-nav]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); go(el.dataset.nav); }));
@@ -961,36 +931,21 @@ async function generateUniqueKey(sessionId, chainHash, fingerprint) {
   return "FLUX-" + hex.match(/.{1,4}/g).join("-");
 }
 
-function initGetKeyPage() {
-  const user = Users.getCurrent();
-  if (user) {
-    document.getElementById("signinGate").style.display = "none";
-    document.getElementById("taskFlowArea").style.display = "block";
-    document.getElementById("signedInAs").textContent = user.email;
-    startTaskFlow();
-  } else {
-    document.getElementById("signinGate").style.display = "block";
-    document.getElementById("taskFlowArea").style.display = "none";
-    initGoogleSignin();
-  }
-}
-
+/* ---------- KEY FLOW (no sign-in) ---------- */
 let flowSession = null;
 
-async function startTaskFlow() {
-  const intact = await Security.checkStorage();
-  if (!intact) { toast("Security violation", true); return; }
-  const user = Users.getCurrent();
-  if (!user) { toast("Please sign in", true); return; }
-
-  Users.markActivated(user.sub);
-
+async function initKeyFlow() {
+  if (!currentVisitorId) {
+    // Wait for visitor registration
+    setTimeout(initKeyFlow, 100);
+    return;
+  }
   const fp = await Security.fingerprint();
   flowSession = {
     id: uuid(), current: 0, completed: [],
     chainHash: await Security.sha256("flux::init::" + uuid()),
     fingerprint: fp, startedAt: Date.now(), checkpointStart: 0,
-    userId: user.sub, userEmail: user.email
+    visitorId: currentVisitorId
   };
   renderCheckpoint();
 }
@@ -1307,9 +1262,9 @@ async function completeCheckpointFlow(cp, proof) {
 
   const rate = CFG.REVENUE_RATES[cp.type] || 0;
   if (rate > 0) {
-    Revenue.log(cp.type, rate, cp.title, flowSession.userId);
-    Users.addEarning(flowSession.userId, rate);
+    Revenue.log(cp.type, rate, cp.title, flowSession.visitorId);
   }
+  Visitors.incrementTasks(flowSession.visitorId);
 
   flowSession.current++;
   renderCheckpoint();
@@ -1320,7 +1275,6 @@ async function renderKeyResult() {
   const fill = document.getElementById("progressFill");
   fill.style.width = "100%";
 
-  const user = Users.getCurrent();
   const expMin = CFG.KEY_EXPIRATION_MIN;
   const now = Date.now();
   const expiresAt = new Date(now + expMin*60000).toISOString();
@@ -1336,8 +1290,7 @@ async function renderKeyResult() {
     sessionId: flowSession.id,
     chainHash: flowSession.chainHash.slice(0,16),
     status: "active",
-    boundTo: user.email,
-    boundSub: user.sub,
+    visitorId: flowSession.visitorId,
     used: false,
     usedAt: null
   };
@@ -1345,7 +1298,7 @@ async function renderKeyResult() {
   const keys = Store.get("keys",[]);
   keys.push(keyData);
   Store.set("keys", keys);
-  Users.incrementKeysUsed(user.sub);
+  Visitors.incrementKeys(flowSession.visitorId);
 
   const expDate = new Date(keyData.expiresAt);
   const ttlMin = Math.round((expDate - new Date()) / 60000);
@@ -1356,7 +1309,7 @@ async function renderKeyResult() {
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
       </div>
       <h2 style="margin-bottom:8px">Your Access Key</h2>
-      <p style="color:var(--muted);margin-bottom:20px">Bound to your account · One-time use · ${ttlMin} minutes validity</p>
+      <p style="color:var(--muted);margin-bottom:20px">One-time use · ${ttlMin} minutes validity</p>
       <div class="key-box">
         <span>${keyData.key}</span>
         <button class="icon-btn" id="copyBtn">Copy</button>
@@ -1369,13 +1322,10 @@ async function renderKeyResult() {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           Valid for ${ttlMin} minutes
         </div>
-        <div class="bound-badge">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-          Bound to ${escapeHtml(user.email)} · One-time use only
-        </div>
       </div>
       <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button class="btn btn-ghost btn-sm" data-nav="home">Back to Home</button>
+        <button class="btn btn-primary btn-sm" id="regenBtn">Generate Another</button>
       </div>
     </div>
   `;
@@ -1383,8 +1333,12 @@ async function renderKeyResult() {
     navigator.clipboard.writeText(keyData.key);
     toast("Key copied");
   });
+  document.getElementById("regenBtn").addEventListener("click", initKeyFlow);
 }
 
+/* ============================================================
+   OWNER DASHBOARD — Hidden, 5 clicks on logo
+   ============================================================ */
 let ownerAuthed = sessionStorage.getItem("flux_owner_auth") === "1";
 let logoClicks = 0, logoClickTimer = null;
 
@@ -1424,6 +1378,7 @@ document.querySelectorAll(".admin-tab").forEach(t => {
     document.querySelectorAll(".admin-panel").forEach(x=>x.classList.remove("active"));
     t.classList.add("active");
     document.querySelector(`[data-opanel="${t.dataset.otab}"]`).classList.add("active");
+    if (t.dataset.otab === "settings") loadSettings();
   });
 });
 
@@ -1440,34 +1395,46 @@ function renderOwnerDashboard() {
   document.getElementById("revWeek").textContent = "$" + Revenue.week().toFixed(2);
   document.getElementById("revMonth").textContent = "$" + Revenue.month().toFixed(2);
 
-  const users = Users.getAll();
-  document.getElementById("statUsers").textContent = users.length;
-  document.getElementById("statActivated").textContent = users.filter(u => u.activated).length;
+  const visitors = Visitors.getAll();
+  document.getElementById("statVisitors").textContent = visitors.length;
+  document.getElementById("statOnline").textContent = Visitors.onlineCount();
+  document.getElementById("statTasks").textContent = visitors.reduce((s,v)=>s+(v.tasksCompleted||0), 0);
+  document.getElementById("statKeys").textContent = Store.get("keys", []).length;
 
-  const byType = Revenue.byType();
-  document.getElementById("revTiktok").textContent = (byType.tiktok?.count || 0);
-  document.getElementById("revAds").textContent = (byType.adwatch?.count || 0);
-
-  const usersTable = document.getElementById("usersTable");
-  usersTable.innerHTML = users.length ? users.map(u => `
-    <tr>
-      <td>
-        <div class="user-row">
-          <img src="${u.picture}" alt="" />
-          <div class="info">
-            <span class="name">${escapeHtml(u.name)}</span>
-            <span class="email">${escapeHtml(u.email)}</span>
+  // Visitors table — THE IMPORTANT ONE
+  const visitorsTable = document.getElementById("visitorsTable");
+  const sortedVisitors = [...visitors].sort((a,b) => b.lastSeen - a.lastSeen);
+  visitorsTable.innerHTML = sortedVisitors.length ? sortedVisitors.map(v => {
+    const online = Visitors.isOnline(v.id);
+    const initial = v.id.replace("v_","").slice(0,2).toUpperCase();
+    const statusHtml = online 
+      ? '<span class="badge badge-success"><span class="online-dot"></span>Online</span>'
+      : '<span class="badge badge-disabled"><span class="offline-dot"></span>Offline</span>';
+    return `
+      <tr>
+        <td>
+          <div class="visitor-row">
+            <div class="visitor-avatar">${initial}</div>
+            <div class="visitor-info">
+              <span class="visitor-id">${escapeHtml(v.id)}</span>
+              <span class="visitor-meta">FP: ${escapeHtml(v.fingerprint || '—')}</span>
+            </div>
           </div>
-        </div>
-      </td>
-      <td style="color:var(--muted);font-size:12px">${new Date(u.joinedAt).toLocaleDateString()}</td>
-      <td>${u.activated ? '<span class="badge badge-success">Activated</span>' : '<span class="badge badge-warn">Pending</span>'}</td>
-      <td>${u.keysUsed || 0}</td>
-      <td style="color:#86efac;font-weight:600">$${(u.earned || 0).toFixed(2)}</td>
-      <td><span class="badge badge-info">${u.activated ? 'Active' : 'New'}</span></td>
-    </tr>
-  `).join("") : `<tr><td colspan="6" class="empty">No users yet</td></tr>`;
+        </td>
+        <td style="font-size:12px;color:var(--muted)">
+          ${escapeHtml(v.device || '—')}<br>
+          <span style="font-size:10px">${escapeHtml(v.screen || '')} · ${escapeHtml(v.connection || '')}</span>
+        </td>
+        <td style="font-size:12px">${escapeHtml(v.location || '—')}</td>
+        <td style="color:var(--muted);font-size:12px">${new Date(v.firstVisit).toLocaleString()}</td>
+        <td style="color:var(--muted);font-size:12px">${new Date(v.lastSeen).toLocaleString()}<br><span style="font-size:10px">${v.pageViews||0} page views</span></td>
+        <td>${v.tasksCompleted||0} / ${v.keysEarned||0} keys</td>
+        <td>${statusHtml}</td>
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="7" class="empty">No visitors yet</td></tr>`;
 
+  // Keys table
   const keys = Store.get("keys", []);
   const keysTable = document.getElementById("keysTable");
   keysTable.innerHTML = keys.length ? keys.slice().reverse().map(k => {
@@ -1478,19 +1445,20 @@ function renderOwnerDashboard() {
     else if (expired) { status = "expired"; badge = "badge-danger"; }
     return `<tr>
       <td><code style="font-size:11px">${k.key.slice(0,22)}...</code></td>
-      <td style="font-size:12px">${k.boundTo ? escapeHtml(k.boundTo) : '<span style="color:var(--muted)">Unbound</span>'}</td>
+      <td style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--accent)">${escapeHtml(k.visitorId || '—')}</td>
       <td style="color:var(--muted);font-size:12px">${new Date(k.issuedAt).toLocaleString()}</td>
       <td style="color:var(--muted);font-size:12px">${new Date(k.expiresAt).toLocaleString()}</td>
       <td><span class="badge ${badge}">${status}</span></td>
     </tr>`;
   }).join("") : `<tr><td colspan="5" class="empty">No keys</td></tr>`;
 
+  // Payouts table
   const payouts = Payouts.getAll();
   const payoutsTable = document.getElementById("payoutsTable");
   payoutsTable.innerHTML = payouts.length ? payouts.map(p => {
     const statusBadge = p.status === "completed" ? "badge-success" : (p.status === "rejected" ? "badge-danger" : "badge-warn");
     return `<tr>
-      <td style="font-size:12px">${escapeHtml(p.userEmail)}</td>
+      <td style="font-size:12px;font-family:'JetBrains Mono',monospace">${escapeHtml(p.visitorId)}</td>
       <td style="color:#86efac;font-weight:600">$${p.amount.toFixed(2)}</td>
       <td><span class="badge badge-enabled">${p.method}</span></td>
       <td style="color:var(--muted);font-size:12px">${new Date(p.requestedAt).toLocaleString()}</td>
@@ -1504,6 +1472,8 @@ function renderOwnerDashboard() {
     </tr>`;
   }).join("") : `<tr><td colspan="6" class="empty">No payout requests</td></tr>`;
 
+  // Revenue breakdown
+  const byType = Revenue.byType();
   const typeNames = {
     tiktok:"TikTok", adwatch:"Ad Watch", scroll:"Scroll", survey:"Survey",
     youtube:"YouTube", website:"Website", community:"Community", custom:"Custom",
@@ -1596,7 +1566,7 @@ function drawRevenueChart() {
   }
 }
 
-// Key type selector
+/* ---------- KEY GENERATOR ---------- */
 let selectedKeyType = "instant";
 document.querySelectorAll(".key-type-option").forEach(opt => {
   opt.addEventListener("click", () => {
@@ -1615,12 +1585,9 @@ document.getElementById("generateKeyBtn").addEventListener("click", async () => 
   let boundTo = null;
   
   if (selectedKeyType === "bound") {
-    const userEmail = document.getElementById("keygenUser").value.trim();
-    if (!userEmail || !userEmail.includes("@")) {
-      toast("Enter a valid Gmail address", true);
-      return;
-    }
-    boundTo = userEmail;
+    const vid = document.getElementById("keygenVisitor").value.trim();
+    if (!vid) { toast("Enter a visitor ID", true); return; }
+    boundTo = vid;
   }
 
   const durationSelect = document.getElementById("keyDuration").value;
@@ -1645,8 +1612,7 @@ document.getElementById("generateKeyBtn").addEventListener("click", async () => 
     sessionId: "owner_session",
     chainHash: "owner_generated",
     status: "active",
-    boundTo: boundTo,
-    boundSub: boundTo ? "bound_manual" : null,
+    visitorId: boundTo,
     used: false,
     usedAt: null,
     ownerGenerated: true
@@ -1658,8 +1624,8 @@ document.getElementById("generateKeyBtn").addEventListener("click", async () => 
 
   document.getElementById("generatedKeyText").textContent = key;
   const meta = boundTo 
-    ? `🔒 Bound to ${boundTo} · Expires ${new Date(expiresAt).toLocaleString()} · One-time use`
-    : `⚡ Unbound (anyone can use) · Expires ${new Date(expiresAt).toLocaleString()} · One-time use`;
+    ? `🔒 Bound to visitor ${boundTo} · Expires ${new Date(expiresAt).toLocaleString()}`
+    : `⚡ Unbound (anyone can use) · Expires ${new Date(expiresAt).toLocaleString()}`;
   document.getElementById("generatedKeyMeta").textContent = meta;
   document.getElementById("generatedKeyDisplay").classList.add("show");
   toast("Key generated");
@@ -1670,6 +1636,38 @@ document.getElementById("copyGeneratedKeyBtn").addEventListener("click", () => {
   toast("Key copied");
 });
 
+/* ---------- SETTINGS ---------- */
+function loadSettings() {
+  document.getElementById("cfgOwnerKey").value = CFG.OWNER_KEY || "";
+  document.getElementById("cfgKeyExpiration").value = CFG.KEY_EXPIRATION_MIN || 600;
+  document.getElementById("cfgApiUrl").value = CFG.API_BASE || "";
+}
+
+document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+  const newOwnerKey = document.getElementById("cfgOwnerKey").value.trim();
+  const newExpiration = parseInt(document.getElementById("cfgKeyExpiration").value) || 600;
+  const newApiUrl = document.getElementById("cfgApiUrl").value.trim();
+
+  if (newOwnerKey.length < 4) {
+    toast("Owner key must be at least 4 characters", true);
+    return;
+  }
+
+  const settings = {
+    ownerKey: newOwnerKey,
+    keyExpiration: newExpiration,
+    apiUrl: newApiUrl
+  };
+  localStorage.setItem("flux_settings", JSON.stringify(settings));
+
+  CFG.OWNER_KEY = newOwnerKey;
+  CFG.KEY_EXPIRATION_MIN = newExpiration;
+  CFG.API_BASE = newApiUrl;
+
+  toast("Settings saved");
+});
+
+/* ---------- DOCS NAV ---------- */
 document.querySelectorAll(".docs-link").forEach(l => {
   l.addEventListener("click", () => {
     document.querySelectorAll(".docs-link").forEach(x=>x.classList.remove("active"));
@@ -1683,8 +1681,7 @@ window.addEventListener("resize", () => {
   if (document.getElementById("page-owner").classList.contains("active") && ownerAuthed) drawRevenueChart();
 });
 
-renderUserChip();
-Security.log("ok", "FLUX HUB v1.6 initialized");
+Security.log("ok", "FLUX HUB v2.0 initialized — no sign-up mode");
 </script>
 </body>
 </html>
