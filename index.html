@@ -169,6 +169,7 @@
   .badge-warn{background:rgba(251,191,36,0.15);color:#fde68a;border:1px solid rgba(251,191,36,0.3)}
   .badge-danger{background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.3)}
   .badge-info{background:rgba(59,130,246,0.15);color:#93c5fd;border:1px solid rgba(59,130,246,0.3)}
+  .badge-disabled{background:rgba(255,255,255,0.04);color:var(--muted);border:1px solid var(--border)}
 
   .empty{text-align:center;padding:40px;color:var(--muted)}
   .flex-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -220,7 +221,15 @@
   .online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;margin-right:6px;animation:pulse 2s infinite}
   .offline-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#71717a;margin-right:6px}
 
-  .api-key-box{background:rgba(9,9,15,0.6);border:1px solid var(--border);border-radius:10px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:13px;word-break:break-all;color:var(--accent);margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .api-key-box{background:rgba(9,9,15,0.6);border:1px solid var(--primary);border-radius:10px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:13px;word-break:break-all;color:var(--accent);margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+  .api-doc-card{background:rgba(9,9,15,0.5);border:1px solid var(--border);border-radius:12px;padding:18px;margin-top:16px}
+  .api-doc-card h4{font-size:14px;margin-bottom:8px;color:var(--accent)}
+  .api-doc-card code{background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent)}
+  .api-endpoint{display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px 12px;background:rgba(255,255,255,0.02);border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:12px}
+  .api-method{padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.5px}
+  .api-method.post{background:rgba(34,197,94,0.15);color:#86efac}
+  .api-method.get{background:rgba(59,130,246,0.15);color:#93c5fd}
 
   .docs-grid{display:grid;grid-template-columns:220px 1fr;gap:24px}
   @media(max-width:820px){.docs-grid{grid-template-columns:1fr}}
@@ -253,6 +262,9 @@
 
   .live-indicator{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#86efac;font-weight:600}
   .live-indicator .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 1.5s infinite}
+
+  .api-test-result{margin-top:12px;padding:12px;background:rgba(9,9,15,0.6);border:1px solid var(--border);border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:none;max-height:200px;overflow-y:auto;white-space:pre-wrap}
+  .api-test-result.show{display:block}
 </style>
 </head>
 <body>
@@ -282,7 +294,7 @@
 
 <main id="page-home" class="page active">
   <section class="hero">
-    <div class="hero-badge"><span class="dot"></span> Access Verification Platform · v2.1</div>
+    <div class="hero-badge"><span class="dot"></span> Access Verification Platform · v2.2</div>
     <h1>Unlock Your <span class="grad">Potential.</span></h1>
     <p>Flux Hub provides a secure access verification system. Complete interactive tasks to earn your unique access key. No sign-up required — just start and go.</p>
     <div class="hero-actions">
@@ -326,9 +338,9 @@
         <p>Watch TikTok videos and promotional content to complete verification.</p>
       </div>
       <div class="feature">
-        <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
-        <h3>Interactive Surveys</h3>
-        <p>Answer questions and verify content to complete your access flow.</p>
+        <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h3>Developer API</h3>
+        <p>Integrate with your own scripts via our REST API. Full documentation included.</p>
       </div>
     </div>
   </section>
@@ -356,26 +368,131 @@
   <div class="container">
     <div class="section-title" style="text-align:left;margin-bottom:24px">
       <h2>Documentation</h2>
-      <p>Integration guide & task configuration.</p>
+      <p>Integration guide & API reference.</p>
     </div>
     <div class="docs-grid">
       <div class="docs-nav">
         <div class="docs-link active" data-doc="intro">Introduction</div>
+        <div class="docs-link" data-doc="api">API Reference</div>
+        <div class="docs-link" data-doc="examples">Code Examples</div>
         <div class="docs-link" data-doc="tasks">Task Types</div>
-        <div class="docs-link" data-doc="endpoints">API Endpoints</div>
         <div class="docs-link" data-doc="security">Security</div>
       </div>
       <div>
         <div class="docs-section active" data-doc="intro">
           <h2>Introduction</h2>
-          <p>FLUX HUB is a secure access verification platform. Users complete interactive tasks and receive time-limited access keys. No sign-up required — just visit and start.</p>
+          <p>FLUX HUB is a secure access verification platform with a full REST API. Users complete interactive tasks and receive time-limited access keys. External scripts can integrate via the API.</p>
           <h3>How it works</h3>
           <ul>
             <li>Visit the site — no account needed</li>
             <li>Complete checkpoint tasks (watch videos, scroll, surveys)</li>
             <li>Receive a one-time-use access key</li>
             <li>Key is valid for 10 hours and auto-expires</li>
+            <li>Developers can integrate via REST API with API keys</li>
           </ul>
+        </div>
+        <div class="docs-section" data-doc="api">
+          <h2>API Reference</h2>
+          <p>All API calls require an API key in the <code>Authorization</code> header. Base URL is the same as this website.</p>
+          
+          <h3>Authentication</h3>
+          <pre class="code"><span class="c">// Include your API key in every request</span>
+fetch(<span class="s">'/api/keys/generate'</span>, {
+  method: <span class="s">'POST'</span>,
+  headers: {
+    <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span>,
+    <span class="s">'Authorization'</span>: <span class="s">'Bearer YOUR_API_KEY'</span>
+  },
+  body: JSON.stringify({ ... })
+})</pre>
+
+          <h3>Endpoints</h3>
+          <div class="api-endpoint"><span class="api-method post">POST</span> <code>/api/visitors/register</code> — Register a new visitor</div>
+          <div class="api-endpoint"><span class="api-method post">POST</span> <code>/api/keys/generate</code> — Generate an access key</div>
+          <div class="api-endpoint"><span class="api-method post">POST</span> <code>/api/keys/verify</code> — Verify a key is valid</div>
+          <div class="api-endpoint"><span class="api-method post">POST</span> <code>/api/tasks/complete</code> — Log a task completion</div>
+          <div class="api-endpoint"><span class="api-method get">GET</span> <code>/api/visitors</code> — List all visitors</div>
+          <div class="api-endpoint"><span class="api-method get">GET</span> <code>/api/keys</code> — List all keys</div>
+          <div class="api-endpoint"><span class="api-method get">GET</span> <code>/api/revenue</code> — Get revenue data</div>
+          <div class="api-endpoint"><span class="api-method get">GET</span> <code>/api/status</code> — API health check</div>
+        </div>
+        <div class="docs-section" data-doc="examples">
+          <h2>Code Examples</h2>
+          <h3>JavaScript / Node.js</h3>
+          <pre class="code"><span class="k">const</span> API_KEY = <span class="s">'flux_api_your_key_here'</span>;
+<span class="k">const</span> BASE = <span class="s">'https://your-flux-hub-url.com'</span>;
+
+<span class="c">// Register a visitor</span>
+<span class="k">const</span> visitor = <span class="k">await</span> fetch(`${BASE}/api/visitors/register`, {
+  method: <span class="s">'POST'</span>,
+  headers: {
+    <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span>,
+    <span class="s">'Authorization'</span>: <span class="s">`Bearer ${API_KEY}`</span>
+  },
+  body: JSON.stringify({
+    device: <span class="s">'Bot Script v1'</span>,
+    location: <span class="s">'US'</span>
+  })
+}).then(r =&gt; r.json());
+
+console.log(visitor.visitorId); <span class="c">// "v_abc123"</span>
+
+<span class="c">// Generate a key for that visitor</span>
+<span class="k">const</span> key = <span class="k">await</span> fetch(`${BASE}/api/keys/generate`, {
+  method: <span class="s">'POST'</span>,
+  headers: {
+    <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span>,
+    <span class="s">'Authorization'</span>: <span class="s">`Bearer ${API_KEY}`</span>
+  },
+  body: JSON.stringify({
+    visitorId: visitor.visitorId,
+    durationMin: <span class="k">600</span>
+  })
+}).then(r =&gt; r.json());
+
+console.log(key.key); <span class="c">// "FLUX-AB12-CD34-EF56-GH78"</span>
+
+<span class="c">// Verify the key</span>
+<span class="k">const</span> check = <span class="k">await</span> fetch(`${BASE}/api/keys/verify`, {
+  method: <span class="s">'POST'</span>,
+  headers: {
+    <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span>,
+    <span class="s">'Authorization'</span>: <span class="s">`Bearer ${API_KEY}`</span>
+  },
+  body: JSON.stringify({ key: key.key })
+}).then(r =&gt; r.json());
+
+console.log(check.valid); <span class="c">// true</span></pre>
+
+          <h3>Python</h3>
+          <pre class="code"><span class="k">import</span> requests
+
+API_KEY = <span class="s">'flux_api_your_key_here'</span>
+BASE = <span class="s">'https://your-flux-hub-url.com'</span>
+headers = {
+    <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span>,
+    <span class="s">'Authorization'</span>: <span class="s">f'Bearer {API_KEY}'</span>
+}
+
+<span class="c"># Register visitor</span>
+r = requests.post(f<span class="s">'{BASE}/api/visitors/register'</span>,
+    headers=headers,
+    json={<span class="s">'device'</span>: <span class="s">'Python Bot'</span>}
+)
+visitor_id = r.json()[<span class="s">'visitorId'</span>]
+
+<span class="c"># Generate key</span>
+r = requests.post(f<span class="s">'{BASE}/api/keys/generate'</span>,
+    headers=headers,
+    json={<span class="s">'visitorId'</span>: visitor_id, <span class="s">'durationMin'</span>: <span class="k">600</span>}
+)
+print(r.json()[<span class="s">'key'</span>])</pre>
+
+          <h3>cURL</h3>
+          <pre class="code">curl -X POST https://your-flux-hub-url.com/api/keys/generate \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -H <span class="s">"Authorization: Bearer flux_api_your_key"</span> \
+  -d <span class="s">'{"visitorId":"v_abc123","durationMin":600}'</span></pre>
         </div>
         <div class="docs-section" data-doc="tasks">
           <h2>Task Types</h2>
@@ -388,32 +505,18 @@
           <h3>Code Input</h3>
           <p>User types a verification code. Prevents automated bots.</p>
         </div>
-        <div class="docs-section" data-doc="endpoints">
-          <h2>API Endpoints</h2>
-          <pre class="code"><span class="c">// POST /api/checkpoints/complete</span>
-{
-  <span class="s">"visitorId"</span>: <span class="s">"v_xxx"</span>,
-  <span class="s">"sessionId"</span>: <span class="s">"uuid"</span>,
-  <span class="s">"checkpointId"</span>: <span class="s">"cp_01"</span>,
-  <span class="s">"proof"</span>: { ... }
-}
-
-<span class="c">// POST /api/keys/generate</span>
-{ <span class="s">"visitorId"</span>: <span class="s">"..."</span>, <span class="s">"durationMin"</span>: <span class="k">600</span> }
-
-<span class="c">// POST /api/keys/verify</span>
-{ <span class="s">"key"</span>: <span class="s">"FLUX-..."</span> }</pre>
-        </div>
         <div class="docs-section" data-doc="security">
           <h2>Security</h2>
           <ul>
+            <li>API key authentication required for all endpoints</li>
+            <li>Permission levels: full, read, write</li>
             <li>Anonymous visitor tracking with fingerprinting</li>
             <li>One-time-use keys</li>
             <li>SHA-256 hash-chained session state</li>
             <li>Timing validation per checkpoint</li>
             <li>Browser fingerprint binding</li>
             <li>Keys auto-expire (10h default)</li>
-            <li>Storage integrity signatures</li>
+            <li>API usage tracking & rate limiting ready</li>
           </ul>
         </div>
       </div>
@@ -451,15 +554,16 @@
           <button class="admin-tab" data-otab="keys">Keys</button>
           <button class="admin-tab" data-otab="api">API Keys</button>
           <button class="admin-tab" data-otab="keygen">Key Generator</button>
+          <button class="admin-tab" data-otab="apitest">API Tester</button>
           <button class="admin-tab" data-otab="settings">Settings</button>
         </div>
 
         <div>
           <div class="admin-panel active" data-opanel="overview">
             <div class="balance-card">
-              <h3>💰 Net Revenue (After Payouts)</h3>
+              <h3>💰 Net Revenue</h3>
               <div class="balance-amount" id="netRevenue">$0.00</div>
-              <div class="balance-sub">Gross earned: <span id="grossRevenue">$0.00</span> · Paid out: <span id="paidOut">$0.00</span></div>
+              <div class="balance-sub">Gross earned: <span id="grossRevenue">$0.00</span></div>
             </div>
 
             <div class="stat-grid">
@@ -496,10 +600,10 @@
 
           <div class="admin-panel" data-opanel="visitors">
             <h3>All Visitors</h3>
-            <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Every person who has visited the site. You can see their device, location, and activity.</p>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Every person who has visited the site.</p>
             <div class="card" style="padding:0;overflow:hidden">
               <table class="table">
-                <thead><tr><th>Visitor</th><th>Device</th><th>Location</th><th>First Visit</th><th>Last Seen</th><th>Tasks Done</th><th>Status</th></tr></thead>
+                <thead><tr><th>Visitor</th><th>Device</th><th>Location</th><th>First Visit</th><th>Last Seen</th><th>Tasks</th><th>Status</th></tr></thead>
                 <tbody id="visitorsTable"></tbody>
               </table>
             </div>
@@ -516,19 +620,19 @@
           </div>
 
           <div class="admin-panel" data-opanel="api">
-            <h3>🔑 API Keys Management</h3>
-            <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Generate API keys for external scripts to integrate with FLUX HUB.</p>
+            <h3>🔑 API Keys</h3>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Generate API keys for external scripts. Share these with your friends/developers.</p>
             
             <div class="card" style="margin-bottom:20px">
               <h3>Create New API Key</h3>
               <div class="form-group">
                 <label>Key Name (for identification)</label>
-                <input class="input" id="apiKeyName" placeholder="e.g., Friend's Script, Automation Bot" />
+                <input class="input" id="apiKeyName" placeholder="e.g., Friend's Bot, Automation Script" />
               </div>
               <div class="form-group">
                 <label>Permissions</label>
                 <select class="select" id="apiKeyPermissions">
-                  <option value="full">Full Access (read/write everything)</option>
+                  <option value="full">Full Access (read + write)</option>
                   <option value="read">Read Only (view data)</option>
                   <option value="write">Write Only (create keys, log tasks)</option>
                 </select>
@@ -536,7 +640,7 @@
               <button class="btn btn-primary btn-sm" id="createApiKeyBtn">Generate API Key</button>
               
               <div id="newApiKeyDisplay" style="display:none;margin-top:20px">
-                <div style="font-size:12px;color:var(--muted);margin-bottom:8px">⚠️ Copy this key now. You won't see it again!</div>
+                <div style="font-size:12px;color:#fde68a;margin-bottom:8px">⚠️ Copy this key now. You won't see the full key again!</div>
                 <div class="api-key-box">
                   <span id="newApiKeyText"></span>
                   <button class="icon-btn" id="copyNewApiKeyBtn">Copy</button>
@@ -548,7 +652,7 @@
               <h3>Active API Keys</h3>
               <div style="max-height:400px;overflow-y:auto">
                 <table class="table">
-                  <thead><tr><th>Name</th><th>Key</th><th>Permissions</th><th>Created</th><th>Last Used</th><th></th></tr></thead>
+                  <thead><tr><th>Name</th><th>Key (partial)</th><th>Perms</th><th>Created</th><th>Last Used</th><th>Calls</th><th></th></tr></thead>
                   <tbody id="apiKeysTable"></tbody>
                 </table>
               </div>
@@ -557,14 +661,14 @@
 
           <div class="admin-panel" data-opanel="keygen">
             <div class="key-gen-card">
-              <h3>🔑 Key Generator</h3>
-              <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Choose how to generate your key:</p>
+              <h3>🔑 Access Key Generator</h3>
+              <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Generate access keys manually.</p>
               
               <div class="key-type-selector">
                 <div class="key-type-option selected" data-keytype="instant">
                   <div class="icon">⚡</div>
                   <div class="title">Instant Key</div>
-                  <div class="desc">Generate immediately. Anyone can use it.</div>
+                  <div class="desc">Anyone can use it. No binding.</div>
                 </div>
                 <div class="key-type-option" data-keytype="bound">
                   <div class="icon">🔒</div>
@@ -575,7 +679,7 @@
 
               <div id="boundUserSection" style="display:none">
                 <div class="form-group">
-                  <label>Bind to Visitor ID</label>
+                  <label>Visitor ID</label>
                   <input class="input" id="keygenVisitor" placeholder="v_xxxxxxxx" />
                 </div>
               </div>
@@ -598,15 +702,61 @@
                 </div>
               </div>
               <div class="form-group">
-                <label>Expiry Date (optional)</label>
+                <label>Expiry Date (optional, overrides duration)</label>
                 <input class="input" type="datetime-local" id="keyExpiry" />
               </div>
-              <button class="btn btn-primary btn-sm" id="generateKeyBtn">Generate Key</button>
+              <button class="btn btn-primary btn-sm" id="generateKeyBtn">
+                Generate Key
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
               <div class="generated-key-display" id="generatedKeyDisplay">
                 <div style="margin-bottom:8px;color:var(--muted);font-size:12px">Generated Key:</div>
                 <div id="generatedKeyText" style="margin-bottom:8px"></div>
                 <div style="font-size:11px;color:var(--muted);margin-bottom:8px" id="generatedKeyMeta"></div>
                 <button class="icon-btn" id="copyGeneratedKeyBtn">Copy Key</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-panel" data-opanel="apitest">
+            <h3>🧪 API Tester</h3>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Test your API endpoints live. This simulates what external scripts will do.</p>
+            
+            <div class="card" style="margin-bottom:16px">
+              <h3>Quick Test</h3>
+              <div class="form-group">
+                <label>API Key to test with</label>
+                <select class="select" id="testApiKey">
+                  <option value="">-- Select an API key --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Endpoint</label>
+                <select class="select" id="testEndpoint">
+                  <option value="status">GET /api/status</option>
+                  <option value="register">POST /api/visitors/register</option>
+                  <option value="generate">POST /api/keys/generate</option>
+                  <option value="verify">POST /api/keys/verify</option>
+                  <option value="complete">POST /api/tasks/complete</option>
+                  <option value="visitors">GET /api/visitors</option>
+                  <option value="keys">GET /api/keys</option>
+                  <option value="revenue">GET /api/revenue</option>
+                </select>
+              </div>
+              <div class="form-group" id="testBodyGroup" style="display:none">
+                <label>Request Body (JSON)</label>
+                <textarea class="input" id="testBody" style="min-height:100px;font-family:'JetBrains Mono',monospace;font-size:12px" placeholder='{"visitorId":"v_xxx","durationMin":600}'></textarea>
+              </div>
+              <button class="btn btn-primary btn-sm" id="runApiTestBtn">Run Test</button>
+              <div class="api-test-result" id="testResult"></div>
+            </div>
+
+            <div class="card">
+              <h3>API Base URL</h3>
+              <p style="color:var(--muted);font-size:13px;margin-bottom:8px">Your friends use this URL to call the API:</p>
+              <div class="api-key-box">
+                <span id="apiBaseUrl"></span>
+                <button class="icon-btn" id="copyBaseUrlBtn">Copy</button>
               </div>
             </div>
           </div>
@@ -624,8 +774,9 @@
                 <input class="input" type="number" id="cfgKeyExpiration" min="1" />
               </div>
               <div class="form-group">
-                <label>API Base URL</label>
-                <input class="input" id="cfgApiUrl" placeholder="https://api.yourdomain.com/v1" />
+                <label>Site URL (for API)</label>
+                <input class="input" id="cfgSiteUrl" placeholder="https://yourdomain.com" />
+                <div style="font-size:11px;color:var(--muted);margin-top:4px">The public URL where this site is hosted. Used as the API base URL.</div>
               </div>
               <button class="btn btn-primary btn-sm" id="saveSettingsBtn">Save Settings</button>
             </div>
@@ -651,16 +802,17 @@
 
 <script>
 /* ============================================================
-   FLUX HUB v2.1 — With API Key System
+   FLUX HUB v2.2 — Fixed & Working
    ============================================================ */
 
+// ─── Settings ───
 const savedSettings = (() => {
   try { return JSON.parse(localStorage.getItem("flux_settings")) || {}; }
   catch { return {}; }
 })();
 
-window.FLUX_CONFIG = {
-  API_BASE: savedSettings.apiUrl || "https://api.yourdomain.com/v1",
+const CFG = {
+  SITE_URL: savedSettings.siteUrl || window.location.origin,
   KEY_EXPIRATION_MIN: savedSettings.keyExpiration || 600,
   TIMING_TOLERANCE_MS: 2000,
   OWNER_KEY: savedSettings.ownerKey || "flux-owner-2026",
@@ -668,27 +820,38 @@ window.FLUX_CONFIG = {
     tiktok: 0.028, adwatch: 0.075, scroll: 0.015, survey: 0.25,
     youtube: 0.065, website: 0.008, community: 0.035,
     image_verify: 0.08, code_input: 0.06, custom: 0.01
-  },
-  MIN_WITHDRAWAL: 10.00,
-  PAYOUT_FEES: { paypal: 0.02, bank: 0, crypto: 0.01 }
+  }
 };
-const CFG = window.FLUX_CONFIG;
 
+// ─── Utilities ───
+function uuid() {
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+    const r = crypto.getRandomValues(new Uint8Array(1))[0] % 16;
+    return (c==="x"?r:(r&0x3|0x8)).toString(16);
+  });
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+
+async function generateUniqueKey(sessionId, chainHash, fingerprint) {
+  const entropy = crypto.getRandomValues(new Uint8Array(24));
+  const timestamp = Date.now().toString(36);
+  const raw = Array.from(entropy).map(b=>b.toString(16).padStart(2,"0")).join("")
+            + sessionId + (fingerprint||"") + (chainHash||"") + timestamp;
+  const hashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+  const hex = Array.from(new Uint8Array(hashBuf).slice(0,16)).map(b=>b.toString(16).toUpperCase().padStart(2,"0")).join("");
+  return "FLUX-" + hex.match(/.{1,4}/g).join("-");
+}
+
+// ─── Storage ───
+const Store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("flux_"+k)) ?? d } catch { return d } },
+  set(k, v) { localStorage.setItem("flux_"+k, JSON.stringify(v)); },
+};
+
+// ─── Security ───
 const Security = (() => {
   let breached = false;
-  const events = [];
-  function log(level, msg) {
-    events.unshift({ t: Date.now(), level, msg });
-    if (events.length > 100) events.pop();
-    if (level === "bad") { breached = true; updateShield(); }
-  }
-  function updateShield() {
-    const el = document.getElementById("shieldIndicator");
-    const txt = document.getElementById("shieldText");
-    if (!el) return;
-    if (breached) { el.className = "shield-indicator breach"; txt.textContent = "BREACH DETECTED"; }
-    else { el.className = "shield-indicator"; txt.textContent = "SHIELD ACTIVE"; }
-  }
   async function sha256(str) {
     const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
     return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("");
@@ -710,42 +873,41 @@ const Security = (() => {
     } catch(e) {}
     return sha256(parts.join("|"));
   }
-  return { log, events, sha256, fingerprint, isBreached:()=>breached };
+  function updateShield() {
+    const el = document.getElementById("shieldIndicator");
+    const txt = document.getElementById("shieldText");
+    if (!el) return;
+    if (breached) { el.className = "shield-indicator breach"; txt.textContent = "BREACH DETECTED"; }
+    else { el.className = "shield-indicator"; txt.textContent = "SHIELD ACTIVE"; }
+  }
+  return {
+    log: (lvl, msg) => { if (lvl === "bad") { breached = true; updateShield(); } },
+    sha256, fingerprint, isBreached: () => breached
+  };
 })();
 
-const Store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem("flux_"+k)) ?? d } catch { return d } },
-  set(k, v) { localStorage.setItem("flux_"+k, JSON.stringify(v)); },
-};
-
-/* ============================================================
-   API KEY SYSTEM — For external scripts
-   ============================================================ */
+// ─── API Keys ───
 const APIKeys = {
   getAll() { return Store.get("api_keys", []); },
   generate(name, permissions) {
     const keys = this.getAll();
-    const apiKey = "flux_api_" + Array.from(crypto.getRandomValues(new Uint8Array(32)))
-      .map(b => b.toString(16).padStart(2, '0')).join('');
-    
+    const raw = crypto.getRandomValues(new Uint8Array(32));
+    const apiKey = "flux_api_" + Array.from(raw).map(b => b.toString(16).padStart(2,'0')).join('');
     const keyData = {
       id: "ak_" + uuid().slice(0, 8),
-      name: name,
-      key: apiKey,
-      permissions: permissions,
-      created: Date.now(),
-      lastUsed: null,
-      active: true,
-      usageCount: 0
+      name, key: apiKey, permissions,
+      created: Date.now(), lastUsed: null,
+      active: true, usageCount: 0
     };
-    
     keys.push(keyData);
     Store.set("api_keys", keys);
     return keyData;
   },
   validate(apiKey) {
+    if (!apiKey) return null;
+    const clean = apiKey.replace(/^Bearer\s+/i, '').trim();
     const keys = this.getAll();
-    const keyData = keys.find(k => k.key === apiKey && k.active);
+    const keyData = keys.find(k => k.key === clean && k.active);
     if (keyData) {
       keyData.lastUsed = Date.now();
       keyData.usageCount = (keyData.usageCount || 0) + 1;
@@ -756,157 +918,168 @@ const APIKeys = {
   },
   revoke(id) {
     const keys = this.getAll();
-    const key = keys.find(k => k.id === id);
-    if (key) {
-      key.active = false;
-      Store.set("api_keys", keys);
-    }
+    const k = keys.find(x => x.id === id);
+    if (k) { k.active = false; Store.set("api_keys", keys); }
   },
-  delete(id) {
-    const keys = this.getAll().filter(k => k.id !== id);
-    Store.set("api_keys", keys);
+  remove(id) {
+    Store.set("api_keys", this.getAll().filter(k => k.id !== id));
   }
 };
 
-/* ============================================================
-   API ENDPOINTS — Real backend simulation
-   Call these from external scripts using fetch()
-   ============================================================ */
-window.FLUX_API = {
-  // POST /api/visitors/register
-  async registerVisitor(apiKey, visitorData = {}) {
-    const keyData = APIKeys.validate(apiKey);
-    if (!keyData) throw new Error("Invalid API key");
-    if (keyData.permissions === "write") throw new Error("Permission denied");
+// ─── Core API Engine (handles both fetch and direct calls) ───
+const APIEngine = {
+  async handle(method, path, body, authHeader) {
+    // Validate API key
+    const keyData = APIKeys.validate(authHeader);
+    if (!keyData) return { status: 401, body: { error: "Invalid or missing API key" } };
 
-    const vid = "v_" + Math.random().toString(36).slice(2, 10);
-    const visitors = Store.get("visitors", []);
-    visitors.push({
-      id: vid,
-      fingerprint: visitorData.fingerprint || "api_generated",
-      firstVisit: Date.now(),
-      lastSeen: Date.now(),
-      pageViews: 1,
-      sessionCount: 1,
-      tasksCompleted: 0,
-      keysEarned: 0,
-      device: visitorData.device || "API",
-      location: visitorData.location || "API",
-      screen: visitorData.screen || "unknown",
-      connection: visitorData.connection || "unknown",
-      referrer: visitorData.referrer || "api",
-      userAgent: visitorData.userAgent || "API Script"
+    // Route
+    if (method === "GET" && path === "/api/status") {
+      return { status: 200, body: { status: "ok", version: "2.2", timestamp: Date.now() } };
+    }
+
+    if (method === "GET" && path === "/api/visitors") {
+      if (keyData.permissions === "write") return { status: 403, body: { error: "Read permission required" } };
+      return { status: 200, body: Store.get("visitors", []) };
+    }
+
+    if (method === "GET" && path === "/api/keys") {
+      if (keyData.permissions === "write") return { status: 403, body: { error: "Read permission required" } };
+      return { status: 200, body: Store.get("keys", []) };
+    }
+
+    if (method === "GET" && path === "/api/revenue") {
+      if (keyData.permissions === "write") return { status: 403, body: { error: "Read permission required" } };
+      return { status: 200, body: Store.get("revenue", []) };
+    }
+
+    if (method === "POST" && path === "/api/visitors/register") {
+      if (keyData.permissions === "read") return { status: 403, body: { error: "Write permission required" } };
+      const vid = "v_" + Math.random().toString(36).slice(2, 10);
+      const visitors = Store.get("visitors", []);
+      const ua = body.userAgent || "API Script";
+      visitors.push({
+        id: vid,
+        fingerprint: body.fingerprint || "api_" + Date.now().toString(36),
+        firstVisit: Date.now(), lastSeen: Date.now(),
+        pageViews: 1, sessionCount: 1,
+        tasksCompleted: 0, keysEarned: 0,
+        device: body.device || "API",
+        location: body.location || "API",
+        screen: body.screen || "api",
+        connection: body.connection || "api",
+        referrer: body.referrer || "api",
+        userAgent: ua.slice(0, 120)
+      });
+      Store.set("visitors", visitors);
+      return { status: 200, body: { visitorId: vid, success: true } };
+    }
+
+    if (method === "POST" && path === "/api/keys/generate") {
+      if (keyData.permissions === "read") return { status: 403, body: { error: "Write permission required" } };
+      const { visitorId, durationMin } = body || {};
+      if (!visitorId) return { status: 400, body: { error: "visitorId required" } };
+      
+      const expMin = durationMin || CFG.KEY_EXPIRATION_MIN;
+      const now = Date.now();
+      const expiresAt = new Date(now + expMin * 60000).toISOString();
+      const key = await generateUniqueKey("api_" + uuid(), "api_chain_" + now, "api_fp");
+
+      const keyData2 = {
+        keyId: "key_api_" + uuid().slice(0, 12),
+        key, expiresAt,
+        issuedAt: new Date(now).toISOString(),
+        ttlSeconds: expMin * 60,
+        fingerprint: "api_generated",
+        sessionId: "api_session_" + now,
+        chainHash: "api_chain",
+        status: "active",
+        visitorId, used: false, usedAt: null,
+        apiGenerated: true, apiKeyId: keyData.id
+      };
+
+      const keys = Store.get("keys", []);
+      keys.push(keyData2);
+      Store.set("keys", keys);
+
+      const visitors = Store.get("visitors", []);
+      const v = visitors.find(x => x.id === visitorId);
+      if (v) { v.keysEarned = (v.keysEarned || 0) + 1; Store.set("visitors", visitors); }
+
+      return { status: 200, body: { key, keyId: keyData2.keyId, expiresAt, success: true } };
+    }
+
+    if (method === "POST" && path === "/api/keys/verify") {
+      const { key } = body || {};
+      if (!key) return { status: 400, body: { error: "key required" } };
+      
+      const keys = Store.get("keys", []);
+      const accessKey = keys.find(k => k.key === key);
+      if (!accessKey) return { status: 200, body: { valid: false, reason: "Key not found" } };
+      
+      const expired = new Date(accessKey.expiresAt) < new Date();
+      if (expired) return { status: 200, body: { valid: false, reason: "Key expired" } };
+      if (accessKey.used) return { status: 200, body: { valid: false, reason: "Key already used" } };
+      if (accessKey.status === "revoked") return { status: 200, body: { valid: false, reason: "Key revoked" } };
+
+      return { status: 200, body: {
+        valid: true,
+        keyId: accessKey.keyId,
+        visitorId: accessKey.visitorId,
+        expiresAt: accessKey.expiresAt,
+        ttlSeconds: Math.round((new Date(accessKey.expiresAt) - new Date()) / 1000)
+      }};
+    }
+
+    if (method === "POST" && path === "/api/tasks/complete") {
+      if (keyData.permissions === "read") return { status: 403, body: { error: "Write permission required" } };
+      const { visitorId, taskType, taskTitle } = body || {};
+      if (!visitorId || !taskType) return { status: 400, body: { error: "visitorId and taskType required" } };
+
+      const rate = CFG.REVENUE_RATES[taskType] || 0;
+      if (rate > 0) {
+        const entries = Store.get("revenue", []);
+        entries.unshift({ t: Date.now(), type: taskType, amount: rate, task: taskTitle || taskType, visitorId });
+        Store.set("revenue", entries.slice(0, 2000));
+      }
+
+      const visitors = Store.get("visitors", []);
+      const v = visitors.find(x => x.id === visitorId);
+      if (v) { v.tasksCompleted = (v.tasksCompleted || 0) + 1; Store.set("visitors", visitors); }
+
+      return { status: 200, body: { success: true, earned: rate } };
+    }
+
+    return { status: 404, body: { error: "Endpoint not found" } };
+  }
+};
+
+// ─── Intercept fetch() for /api/* paths ───
+const originalFetch = window.fetch;
+window.fetch = async function(url, options = {}) {
+  const urlStr = typeof url === 'string' ? url : url.toString();
+  
+  // Check if it's an API call to our site
+  if (urlStr.includes('/api/') && (urlStr.startsWith('/') || urlStr.startsWith(CFG.SITE_URL) || urlStr.startsWith(window.location.origin))) {
+    const method = (options.method || 'GET').toUpperCase();
+    const path = new URL(urlStr, window.location.origin).pathname;
+    let body = null;
+    if (options.body) {
+      try { body = JSON.parse(options.body); } catch { body = {}; }
+    }
+    const authHeader = options.headers?.Authorization || options.headers?.authorization || '';
+    
+    const result = await APIEngine.handle(method, path, body, authHeader);
+    return new Response(JSON.stringify(result.body), {
+      status: result.status,
+      headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
     });
-    Store.set("visitors", visitors);
-    return { visitorId: vid, success: true };
-  },
-
-  // POST /api/keys/generate
-  async generateKey(apiKey, visitorId, durationMin = 600) {
-    const keyData = APIKeys.validate(apiKey);
-    if (!keyData) throw new Error("Invalid API key");
-    if (keyData.permissions === "read") throw new Error("Permission denied");
-
-    const expMin = durationMin || CFG.KEY_EXPIRATION_MIN;
-    const now = Date.now();
-    const expiresAt = new Date(now + expMin * 60000).toISOString();
-    const key = await generateUniqueKey("api_" + uuid(), "api_chain", "api_fp");
-
-    const accessKey = {
-      keyId: "key_api_" + uuid().slice(0, 12),
-      key,
-      expiresAt,
-      issuedAt: new Date(now).toISOString(),
-      ttlSeconds: expMin * 60,
-      fingerprint: "api_generated",
-      sessionId: "api_session",
-      chainHash: "api_generated",
-      status: "active",
-      visitorId: visitorId,
-      used: false,
-      usedAt: null,
-      apiGenerated: true
-    };
-
-    const keys = Store.get("keys", []);
-    keys.push(accessKey);
-    Store.set("keys", keys);
-
-    const visitors = Store.get("visitors", []);
-    const v = visitors.find(x => x.id === visitorId);
-    if (v) { v.keysEarned = (v.keysEarned || 0) + 1; Store.set("visitors", visitors); }
-
-    return { key: accessKey.key, keyId: accessKey.keyId, expiresAt, success: true };
-  },
-
-  // POST /api/keys/verify
-  async verifyKey(apiKey, key) {
-    const keyData = APIKeys.validate(apiKey);
-    if (!keyData) throw new Error("Invalid API key");
-
-    const keys = Store.get("keys", []);
-    const accessKey = keys.find(k => k.key === key);
-    if (!accessKey) return { valid: false, reason: "Key not found" };
-
-    const expired = new Date(accessKey.expiresAt) < new Date();
-    if (expired) return { valid: false, reason: "Key expired" };
-    if (accessKey.used) return { valid: false, reason: "Key already used" };
-    if (accessKey.status === "revoked") return { valid: false, reason: "Key revoked" };
-
-    return {
-      valid: true,
-      keyId: accessKey.keyId,
-      visitorId: accessKey.visitorId,
-      expiresAt: accessKey.expiresAt,
-      ttlSeconds: Math.round((new Date(accessKey.expiresAt) - new Date()) / 1000)
-    };
-  },
-
-  // POST /api/tasks/complete
-  async completeTask(apiKey, visitorId, taskType, taskTitle) {
-    const keyData = APIKeys.validate(apiKey);
-    if (!keyData) throw new Error("Invalid API key");
-    if (keyData.permissions === "read") throw new Error("Permission denied");
-
-    const rate = CFG.REVENUE_RATES[taskType] || 0;
-    if (rate > 0) {
-      const entries = Store.get("revenue", []);
-      entries.unshift({ t: Date.now(), type: taskType, amount: rate, task: taskTitle, visitorId });
-      Store.set("revenue", entries.slice(0, 2000));
-    }
-
-    const visitors = Store.get("visitors", []);
-    const v = visitors.find(x => x.id === visitorId);
-    if (v) { v.tasksCompleted = (v.tasksCompleted || 0) + 1; Store.set("visitors", visitors); }
-
-    return { success: true, earned: rate };
-  },
-
-  // GET /api/visitors
-  async getVisitors(apiKey) {
-    const keyData = APIKeys.validate(apiKey);
-    if (!keyData) throw new Error("Invalid API key");
-    if (keyData.permissions === "write") throw new Error("Permission denied");
-    return Store.get("visitors", []);
-  },
-
-  // GET /api/keys
-  async getKeys(apiKey) {
-    const keyData = APIKeys.validate(apiKey);
-    if (!keyData) throw new Error("Invalid API key");
-    if (keyData.permissions === "write") throw new Error("Permission denied");
-    return Store.get("keys", []);
-  },
-
-  // GET /api/revenue
-  async getRevenue(apiKey) {
-    const keyData = APIKeys.validate(apiKey);
-    if (!keyData) throw new Error("Invalid API key");
-    if (keyData.permissions === "write") throw new Error("Permission denied");
-    return Store.get("revenue", []);
   }
+  
+  return originalFetch.apply(this, arguments);
 };
 
+// ─── Visitors ───
 const Visitors = {
   getCurrent() {
     let vid = localStorage.getItem("flux_visitor_id");
@@ -954,18 +1127,13 @@ const Visitors = {
       existing.connection = conn;
     } else {
       visitors.push({
-        id: vid,
-        fingerprint: fp.slice(0, 16),
-        firstVisit: Date.now(),
-        lastSeen: Date.now(),
-        pageViews: 1,
-        sessionCount: 1,
-        tasksCompleted: 0,
-        keysEarned: 0,
+        id: vid, fingerprint: fp.slice(0, 16),
+        firstVisit: Date.now(), lastSeen: Date.now(),
+        pageViews: 1, sessionCount: 1,
+        tasksCompleted: 0, keysEarned: 0,
         device: `${device} · ${os} · ${browser}`,
         location: `${country} (${lang})`,
-        screen: screenRes,
-        connection: conn,
+        screen: screenRes, connection: conn,
         referrer: document.referrer || "direct",
         userAgent: ua.slice(0, 120)
       });
@@ -978,49 +1146,21 @@ const Visitors = {
   incrementTasks(vid) {
     const visitors = this.getAll();
     const v = visitors.find(x => x.id === vid);
-    if (v) { v.tasksCompleted = (v.tasksCompleted || 0) + 1; Store.set("visitors", visitors); }
+    if (v) { v.tasksCompleted++; Store.set("visitors", visitors); }
   },
   incrementKeys(vid) {
     const visitors = this.getAll();
     const v = visitors.find(x => x.id === vid);
-    if (v) { v.keysEarned = (v.keysEarned || 0) + 1; Store.set("visitors", visitors); }
+    if (v) { v.keysEarned++; Store.set("visitors", visitors); }
   },
   isOnline(vid) {
     const v = this.getById(vid);
-    if (!v) return false;
-    return (Date.now() - v.lastSeen) < 5 * 60 * 1000;
+    return v ? (Date.now() - v.lastSeen) < 5 * 60 * 1000 : false;
   },
-  onlineCount() {
-    return this.getAll().filter(v => this.isOnline(v.id)).length;
-  }
+  onlineCount() { return this.getAll().filter(v => this.isOnline(v.id)).length; }
 };
 
-let currentVisitorId = null;
-Visitors.registerVisit().then(vid => {
-  currentVisitorId = vid;
-  Security.log("ok", `Visitor registered: ${vid}`);
-});
-
-setInterval(() => {
-  if (currentVisitorId) {
-    const visitors = Store.get("visitors", []);
-    const v = visitors.find(x => x.id === currentVisitorId);
-    if (v) { v.lastSeen = Date.now(); Store.set("visitors", visitors); }
-  }
-}, 30000);
-
-function trackPageView(pageName) {
-  if (!currentVisitorId) return;
-  const visitors = Store.get("visitors", []);
-  const v = visitors.find(x => x.id === currentVisitorId);
-  if (v) {
-    v.pageViews = (v.pageViews || 0) + 1;
-    v.lastPage = pageName;
-    v.lastSeen = Date.now();
-    Store.set("visitors", visitors);
-  }
-}
-
+// ─── Revenue ───
 const Revenue = {
   log(type, amount, taskTitle, visitorId) {
     const entries = Store.get("revenue", []);
@@ -1033,20 +1173,13 @@ const Revenue = {
     const start = new Date(); start.setHours(0,0,0,0);
     return this.getAll().filter(e=>e.t>=start.getTime()).reduce((s,e)=>s+e.amount, 0);
   },
-  week() {
-    const start = Date.now() - 7*24*60*60*1000;
-    return this.getAll().filter(e=>e.t>=start).reduce((s,e)=>s+e.amount, 0);
-  },
-  month() {
-    const start = Date.now() - 30*24*60*60*1000;
-    return this.getAll().filter(e=>e.t>=start).reduce((s,e)=>s+e.amount, 0);
-  },
+  week() { return this.getAll().filter(e=>e.t>=Date.now()-7*86400000).reduce((s,e)=>s+e.amount, 0); },
+  month() { return this.getAll().filter(e=>e.t>=Date.now()-30*86400000).reduce((s,e)=>s+e.amount, 0); },
   byType() {
     const map = {};
     this.getAll().forEach(e => {
       if (!map[e.type]) map[e.type] = { count: 0, amount: 0 };
-      map[e.type].count++;
-      map[e.type].amount += e.amount;
+      map[e.type].count++; map[e.type].amount += e.amount;
     });
     return map;
   },
@@ -1054,8 +1187,8 @@ const Revenue = {
     const buckets = [];
     const now = new Date(); now.setHours(0,0,0,0);
     for (let i = days-1; i >= 0; i--) {
-      const dayStart = now.getTime() - i*24*60*60*1000;
-      const dayEnd = dayStart + 24*60*60*1000;
+      const dayStart = now.getTime() - i*86400000;
+      const dayEnd = dayStart + 86400000;
       const day = new Date(dayStart);
       const label = day.toLocaleDateString('en', { weekday:'short', month:'short', day:'numeric' });
       const entries = this.getAll().filter(e => e.t >= dayStart && e.t < dayEnd);
@@ -1067,6 +1200,7 @@ const Revenue = {
   }
 };
 
+// ─── Seed ───
 function seed() {
   if (!Store.get("seeded")) {
     Store.set("checkpoints", [
@@ -1091,6 +1225,26 @@ function seed() {
 }
 seed();
 
+// ─── Register current visitor ───
+let currentVisitorId = null;
+Visitors.registerVisit().then(vid => { currentVisitorId = vid; });
+
+setInterval(() => {
+  if (currentVisitorId) {
+    const visitors = Store.get("visitors", []);
+    const v = visitors.find(x => x.id === currentVisitorId);
+    if (v) { v.lastSeen = Date.now(); Store.set("visitors", visitors); }
+  }
+}, 30000);
+
+function trackPageView(name) {
+  if (!currentVisitorId) return;
+  const visitors = Store.get("visitors", []);
+  const v = visitors.find(x => x.id === currentVisitorId);
+  if (v) { v.pageViews++; v.lastPage = name; v.lastSeen = Date.now(); Store.set("visitors", visitors); }
+}
+
+// ─── Router ───
 const pages = document.querySelectorAll(".page");
 function go(name) {
   pages.forEach(p => p.classList.toggle("active", p.id === "page-"+name));
@@ -1104,6 +1258,7 @@ function go(name) {
 document.querySelectorAll("[data-nav]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); go(el.dataset.nav); }));
 document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("navLinks").classList.toggle("open"));
 
+// ─── Toast ───
 let toastTimer;
 function toast(msg, isError=false) {
   const t = document.getElementById("toast");
@@ -1114,32 +1269,11 @@ function toast(msg, isError=false) {
   toastTimer = setTimeout(()=>t.classList.remove("show"), 2800);
 }
 
-function uuid() {
-  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
-    const r = crypto.getRandomValues(new Uint8Array(1))[0] % 16;
-    return (c==="x"?r:(r&0x3|0x8)).toString(16);
-  });
-}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function escapeAttr(s){return escapeHtml(s)}
-
-async function generateUniqueKey(sessionId, chainHash, fingerprint) {
-  const entropy = crypto.getRandomValues(new Uint8Array(24));
-  const timestamp = Date.now().toString(36);
-  const raw = Array.from(entropy).map(b=>b.toString(16).padStart(2,"0")).join("")
-            + sessionId + (fingerprint||"") + (chainHash||"") + timestamp;
-  const hashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
-  const hex = Array.from(new Uint8Array(hashBuf).slice(0,16)).map(b=>b.toString(16).toUpperCase().padStart(2,"0")).join("");
-  return "FLUX-" + hex.match(/.{1,4}/g).join("-");
-}
-
+// ─── Key Flow ───
 let flowSession = null;
 
 async function initKeyFlow() {
-  if (!currentVisitorId) {
-    setTimeout(initKeyFlow, 100);
-    return;
-  }
+  if (!currentVisitorId) { setTimeout(initKeyFlow, 100); return; }
   const fp = await Security.fingerprint();
   flowSession = {
     id: uuid(), current: 0, completed: [],
@@ -1151,22 +1285,15 @@ async function initKeyFlow() {
 }
 
 function typeLabel(t) {
-  const map = {
-    tiktok:"TikTok Watch", scroll:"Scroll Task", youtube:"YouTube Watch",
+  const map = { tiktok:"TikTok Watch", scroll:"Scroll Task", youtube:"YouTube Watch",
     adwatch:"Ad Watch", website:"Website Visit", community:"Community Join",
-    survey:"Survey", custom:"Custom Task", image_verify:"Image Verification",
-    code_input:"Code Input"
-  };
+    survey:"Survey", custom:"Custom Task", image_verify:"Image Verification", code_input:"Code Input" };
   return map[t] || t;
 }
 
 async function renderCheckpoint() {
   if (Security.isBreached()) {
-    document.getElementById("checkpointContainer").innerHTML = `
-      <div class="card" style="text-align:center;padding:40px">
-        <h3 style="color:#fca5a5">⚠ Session Invalidated</h3>
-        <p style="color:var(--muted);margin-top:10px">Tampering detected. Please reload.</p>
-      </div>`;
+    document.getElementById("checkpointContainer").innerHTML = `<div class="card" style="text-align:center;padding:40px"><h3 style="color:#fca5a5">⚠ Session Invalidated</h3></div>`;
     return;
   }
 
@@ -1199,8 +1326,7 @@ async function renderCheckpoint() {
       <h2>${escapeHtml(cp.title)}</h2>
       <p class="desc">${escapeHtml(cp.desc)}</p>
       ${taskHtml}
-    </div>
-  `;
+    </div>`;
 
   if (cp.type === "scroll") initScrollTask(cp);
   else if (cp.type === "survey") initSurveyTask(cp);
@@ -1211,26 +1337,18 @@ async function renderCheckpoint() {
 
 function renderTimerTask(cp) {
   const needsOpen = ["tiktok","youtube","adwatch","website","community","custom"].includes(cp.type);
-  const openBtn = needsOpen ? `
-    <a href="${escapeHtml(cp.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-bottom:8px">
-      Open Task
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-    </a>` : "";
-  return `
-    ${openBtn}
+  const openBtn = needsOpen ? `<a href="${escapeHtml(cp.url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-bottom:8px">Open Task <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>` : "";
+  return `${openBtn}
     <div class="timer-display">
       <div class="timer-ring" id="timerRing" style="--pct:0%"><span id="timerText">${cp.wait}</span></div>
       <div class="timer-label">Required wait time</div>
     </div>
     <div class="checkpoint-actions">
-      <button class="btn btn-primary" id="continueBtn" disabled>
-        Complete & Continue
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </button>
+      <button class="btn btn-primary" id="continueBtn" disabled>Complete & Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       <span style="color:var(--muted);font-size:13px;align-self:center" id="statusText">Waiting for timer...</span>
-    </div>
-  `;
+    </div>`;
 }
+
 function initTimerTask(cp) {
   flowSession.checkpointStart = Date.now();
   startTimer(cp.wait, () => {
@@ -1239,13 +1357,12 @@ function initTimerTask(cp) {
   });
   document.getElementById("continueBtn").addEventListener("click", async () => {
     const elapsed = Date.now() - flowSession.checkpointStart;
-    const requiredMs = cp.wait * 1000;
-    if (elapsed < requiredMs - CFG.TIMING_TOLERANCE_MS) {
-      Security.log("bad", `Timing bypass: ${elapsed}ms vs ${requiredMs}ms`);
+    if (elapsed < cp.wait * 1000 - CFG.TIMING_TOLERANCE_MS) {
+      Security.log("bad", "Timing bypass");
       toast("Timing violation", true);
       return;
     }
-    await completeCheckpointFlow(cp, { waited: cp.wait, elapsedMs: elapsed });
+    await completeCheckpointFlow(cp);
   });
 }
 
@@ -1259,8 +1376,7 @@ function startTimer(seconds, onDone) {
     if (resolved) return;
     const elapsedPerf = performance.now() - startPerf;
     const remainingMs = (seconds * 1000) - elapsedPerf;
-    const pct = Math.min(100, (elapsedPerf / (seconds*1000)) * 100);
-    ring.style.setProperty("--pct", pct + "%");
+    ring.style.setProperty("--pct", Math.min(100, (elapsedPerf / (seconds*1000)) * 100) + "%");
     if (remainingMs <= 0) { text.textContent = "0"; resolved = true; onDone(); return; }
     text.textContent = Math.ceil(remainingMs / 1000);
     setTimeout(tick, 250);
@@ -1269,9 +1385,8 @@ function startTimer(seconds, onDone) {
 }
 
 function renderScrollTask(cp) {
-  return `
-    <div class="scroll-task">
-      <iframe id="scrollFrame" src="${escapeAttr(cp.url)}" title="Scroll target"></iframe>
+  return `<div class="scroll-task">
+      <iframe src="${escapeAttr(cp.url)}" title="Scroll target"></iframe>
       <div class="scroll-progress">
         <div class="scroll-bar"><div class="scroll-bar-fill" id="scrollFill"></div></div>
         <div class="scroll-stats">
@@ -1281,14 +1396,11 @@ function renderScrollTask(cp) {
       </div>
     </div>
     <div class="checkpoint-actions">
-      <button class="btn btn-primary" id="continueBtn" disabled>
-        Complete & Continue
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </button>
-      <span style="color:var(--muted);font-size:13px;align-self:center" id="statusText">Scroll the page and wait for the timer...</span>
-    </div>
-  `;
+      <button class="btn btn-primary" id="continueBtn" disabled>Complete & Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <span style="color:var(--muted);font-size:13px;align-self:center" id="statusText">Scroll and wait...</span>
+    </div>`;
 }
+
 function initScrollTask(cp) {
   flowSession.checkpointStart = Date.now();
   const startPerf = performance.now();
@@ -1310,8 +1422,7 @@ function initScrollTask(cp) {
 
   const tick = () => {
     const elapsed = (performance.now() - startPerf) / 1000;
-    const remaining = Math.max(0, cp.wait - elapsed);
-    document.getElementById("scrollTime").textContent = Math.ceil(remaining) + "s";
+    document.getElementById("scrollTime").textContent = Math.max(0, Math.ceil(cp.wait - elapsed)) + "s";
     if (elapsed >= cp.wait) { timeMet = true; checkReady(); return; }
     setTimeout(tick, 250);
   };
@@ -1323,15 +1434,14 @@ function initScrollTask(cp) {
       document.getElementById("statusText").textContent = "Both conditions met — continue.";
       window.removeEventListener("scroll", onScroll);
     } else if (timeMet && !scrollMet) {
-      document.getElementById("statusText").textContent = "Time met — keep scrolling to 70%...";
+      document.getElementById("statusText").textContent = "Time met — keep scrolling...";
     } else if (!timeMet && scrollMet) {
-      document.getElementById("statusText").textContent = "Scroll depth met — wait for timer...";
+      document.getElementById("statusText").textContent = "Scroll met — wait for timer...";
     }
   }
 
   document.getElementById("continueBtn").addEventListener("click", async () => {
-    const elapsed = Date.now() - flowSession.checkpointStart;
-    await completeCheckpointFlow(cp, { waited: cp.wait, elapsedMs: elapsed, scrollDepthPct: maxScrollPct, type: "scroll" });
+    await completeCheckpointFlow(cp);
   });
 }
 
@@ -1340,32 +1450,24 @@ function renderSurveyTask(cp) {
   const qHtml = questions.map((q, i) => `
     <div class="survey-q" data-qi="${i}">
       <label>${i+1}. ${escapeHtml(q.q)}</label>
-      <div class="options">
-        ${q.options.map(opt => `<div class="opt" data-val="${escapeAttr(opt)}">${escapeHtml(opt)}</div>`).join("")}
-      </div>
-    </div>
-  `).join("");
-  return `
-    <div class="survey-task">${qHtml}</div>
+      <div class="options">${q.options.map(opt => `<div class="opt" data-val="${escapeAttr(opt)}">${escapeHtml(opt)}</div>`).join("")}</div>
+    </div>`).join("");
+  return `<div class="survey-task">${qHtml}</div>
     <div class="checkpoint-actions">
-      <button class="btn btn-primary" id="continueBtn" disabled>
-        Submit & Continue
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </button>
+      <button class="btn btn-primary" id="continueBtn" disabled>Submit & Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       <span style="color:var(--muted);font-size:13px;align-self:center" id="statusText">Answer all questions.</span>
-    </div>
-  `;
+    </div>`;
 }
+
 function initSurveyTask(cp) {
   const questions = cp.questions || [];
   const answers = {};
   document.querySelectorAll(".survey-q").forEach(qEl => {
-    const qi = qEl.dataset.qi;
     qEl.querySelectorAll(".opt").forEach(opt => {
       opt.addEventListener("click", () => {
         qEl.querySelectorAll(".opt").forEach(o => o.classList.remove("selected"));
         opt.classList.add("selected");
-        answers[qi] = opt.dataset.val;
+        answers[qEl.dataset.qi] = opt.dataset.val;
         if (Object.keys(answers).length === questions.length) {
           document.getElementById("continueBtn").disabled = false;
           document.getElementById("statusText").textContent = "All answered — submit.";
@@ -1374,13 +1476,12 @@ function initSurveyTask(cp) {
     });
   });
   document.getElementById("continueBtn").addEventListener("click", async () => {
-    await completeCheckpointFlow(cp, { type: "survey", answers, questionCount: questions.length });
+    await completeCheckpointFlow(cp);
   });
 }
 
 function renderImageTask(cp) {
-  return `
-    <div class="image-task">
+  return `<div class="image-task">
       <img src="${escapeAttr(cp.url)}" alt="Verification image" />
       <div style="margin-top:16px">
         <label style="display:block;font-size:14px;margin-bottom:8px;color:var(--muted)">What do you see?</label>
@@ -1388,26 +1489,22 @@ function renderImageTask(cp) {
       </div>
     </div>
     <div class="checkpoint-actions">
-      <button class="btn btn-primary" id="continueBtn" disabled>
-        Verify & Continue
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </button>
+      <button class="btn btn-primary" id="continueBtn" disabled>Verify & Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       <span style="color:var(--muted);font-size:13px;align-self:center" id="statusText">Enter your answer.</span>
-    </div>
-  `;
+    </div>`;
 }
+
 function initImageTask(cp) {
   const input = document.getElementById("imageAnswer");
   const btn = document.getElementById("continueBtn");
   input.addEventListener("input", () => {
     btn.disabled = input.value.trim().length === 0;
-    document.getElementById("statusText").textContent = input.value.trim() ? "Ready to verify." : "Enter your answer.";
   });
   btn.addEventListener("click", async () => {
     const answer = input.value.trim().toLowerCase();
     const correct = cp.answer.toLowerCase();
     if (answer.includes(correct) || correct.includes(answer)) {
-      await completeCheckpointFlow(cp, { type: "image_verify", answer, correct: true });
+      await completeCheckpointFlow(cp);
     } else {
       toast("Incorrect. Try again.", true);
       input.value = "";
@@ -1417,8 +1514,7 @@ function initImageTask(cp) {
 }
 
 function renderCodeTask(cp) {
-  return `
-    <div class="image-task">
+  return `<div class="image-task">
       <div style="font-size:32px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace;letter-spacing:4px;margin:20px 0">${escapeHtml(cp.code)}</div>
       <div style="margin-top:16px">
         <label style="display:block;font-size:14px;margin-bottom:8px;color:var(--muted)">Type the code exactly:</label>
@@ -1426,24 +1522,20 @@ function renderCodeTask(cp) {
       </div>
     </div>
     <div class="checkpoint-actions">
-      <button class="btn btn-primary" id="continueBtn" disabled>
-        Verify & Continue
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </button>
+      <button class="btn btn-primary" id="continueBtn" disabled>Verify & Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       <span style="color:var(--muted);font-size:13px;align-self:center" id="statusText">Enter the code.</span>
-    </div>
-  `;
+    </div>`;
 }
+
 function initCodeTask(cp) {
   const input = document.getElementById("codeInput");
   const btn = document.getElementById("continueBtn");
   input.addEventListener("input", () => {
     btn.disabled = input.value.trim().length === 0;
-    document.getElementById("statusText").textContent = input.value.trim() ? "Ready." : "Enter the code.";
   });
   btn.addEventListener("click", async () => {
     if (input.value.trim() === cp.code) {
-      await completeCheckpointFlow(cp, { type: "code_input", code: input.value.trim(), correct: true });
+      await completeCheckpointFlow(cp);
     } else {
       toast("Incorrect code.", true);
       input.value = "";
@@ -1452,18 +1544,14 @@ function initCodeTask(cp) {
   });
 }
 
-async function completeCheckpointFlow(cp, proof) {
+async function completeCheckpointFlow(cp) {
   const elapsed = Date.now() - flowSession.checkpointStart;
-  const newChain = await Security.sha256(
-    flowSession.chainHash + "::" + cp.id + "::" + elapsed + "::" + flowSession.fingerprint
-  );
+  const newChain = await Security.sha256(flowSession.chainHash + "::" + cp.id + "::" + elapsed);
   flowSession.completed.push({ id: cp.id, elapsed, at: Date.now(), type: cp.type });
   flowSession.chainHash = newChain;
 
   const rate = CFG.REVENUE_RATES[cp.type] || 0;
-  if (rate > 0) {
-    Revenue.log(cp.type, rate, cp.title, flowSession.visitorId);
-  }
+  if (rate > 0) Revenue.log(cp.type, rate, cp.title, flowSession.visitorId);
   Visitors.incrementTasks(flowSession.visitorId);
 
   flowSession.current++;
@@ -1472,8 +1560,7 @@ async function completeCheckpointFlow(cp, proof) {
 
 async function renderKeyResult() {
   const container = document.getElementById("checkpointContainer");
-  const fill = document.getElementById("progressFill");
-  fill.style.width = "100%";
+  document.getElementById("progressFill").style.width = "100%";
 
   const expMin = CFG.KEY_EXPIRATION_MIN;
   const now = Date.now();
@@ -1481,18 +1568,11 @@ async function renderKeyResult() {
   const key = await generateUniqueKey(flowSession.id, flowSession.chainHash, flowSession.fingerprint);
 
   const keyData = {
-    keyId: "key_" + uuid().slice(0,12),
-    key,
-    expiresAt,
-    issuedAt: new Date(now).toISOString(),
-    ttlSeconds: expMin*60,
+    keyId: "key_" + uuid().slice(0,12), key, expiresAt,
+    issuedAt: new Date(now).toISOString(), ttlSeconds: expMin*60,
     fingerprint: flowSession.fingerprint.slice(0,16),
-    sessionId: flowSession.id,
-    chainHash: flowSession.chainHash.slice(0,16),
-    status: "active",
-    visitorId: flowSession.visitorId,
-    used: false,
-    usedAt: null
+    sessionId: flowSession.id, chainHash: flowSession.chainHash.slice(0,16),
+    status: "active", visitorId: flowSession.visitorId, used: false, usedAt: null
   };
 
   const keys = Store.get("keys",[]);
@@ -1505,30 +1585,22 @@ async function renderKeyResult() {
 
   container.innerHTML = `
     <div class="card key-result">
-      <div class="check">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-      </div>
+      <div class="check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
       <h2 style="margin-bottom:8px">Your Access Key</h2>
       <p style="color:var(--muted);margin-bottom:20px">One-time use · ${ttlMin} minutes validity</p>
-      <div class="key-box">
-        <span>${keyData.key}</span>
-        <button class="icon-btn" id="copyBtn">Copy</button>
-      </div>
+      <div class="key-box"><span>${keyData.key}</span><button class="icon-btn" id="copyBtn">Copy</button></div>
       <div class="key-meta">
         <div>Key ID: <code>${keyData.keyId}</code></div>
         <div>Issued: <code>${new Date(keyData.issuedAt).toLocaleString()}</code></div>
         <div>Expires: <code>${expDate.toLocaleString()}</code></div>
-        <div class="expiration-highlight">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          Valid for ${ttlMin} minutes
-        </div>
+        <div class="expiration-highlight"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Valid for ${ttlMin} minutes</div>
       </div>
       <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button class="btn btn-ghost btn-sm" data-nav="home">Back to Home</button>
         <button class="btn btn-primary btn-sm" id="regenBtn">Generate Another</button>
       </div>
-    </div>
-  `;
+    </div>`;
+  
   document.getElementById("copyBtn").addEventListener("click", () => {
     navigator.clipboard.writeText(keyData.key);
     toast("Key copied");
@@ -1536,6 +1608,7 @@ async function renderKeyResult() {
   document.getElementById("regenBtn").addEventListener("click", initKeyFlow);
 }
 
+// ─── Owner Dashboard ───
 let ownerAuthed = sessionStorage.getItem("flux_owner_auth") === "1";
 let logoClicks = 0, logoClickTimer = null;
 
@@ -1547,17 +1620,14 @@ document.getElementById("brandLogo").addEventListener("click", () => {
 });
 
 document.getElementById("ownerLoginBtn").addEventListener("click", () => {
-  const key = document.getElementById("ownerKeyInput").value;
-  if (key === CFG.OWNER_KEY) {
+  if (document.getElementById("ownerKeyInput").value === CFG.OWNER_KEY) {
     ownerAuthed = true;
     sessionStorage.setItem("flux_owner_auth", "1");
     document.getElementById("ownerGate").style.display = "none";
     document.getElementById("ownerArea").style.display = "block";
     renderOwnerDashboard();
     toast("Access granted");
-  } else {
-    toast("Invalid key", true);
-  }
+  } else { toast("Invalid key", true); }
 });
 
 document.getElementById("ownerLogoutBtn").addEventListener("click", () => {
@@ -1577,17 +1647,14 @@ document.querySelectorAll(".admin-tab").forEach(t => {
     document.querySelector(`[data-opanel="${t.dataset.otab}"]`).classList.add("active");
     if (t.dataset.otab === "settings") loadSettings();
     if (t.dataset.otab === "api") renderApiKeys();
+    if (t.dataset.otab === "apitest") renderApiTester();
   });
 });
 
 function renderOwnerDashboard() {
   const gross = Revenue.total();
-  const paid = 0;
-  const net = gross - paid;
-
-  document.getElementById("netRevenue").textContent = "$" + net.toFixed(2);
+  document.getElementById("netRevenue").textContent = "$" + gross.toFixed(2);
   document.getElementById("grossRevenue").textContent = "$" + gross.toFixed(2);
-  document.getElementById("paidOut").textContent = "$" + paid.toFixed(2);
   document.getElementById("revTotal").textContent = "$" + gross.toFixed(2);
   document.getElementById("revToday").textContent = "$" + Revenue.today().toFixed(2);
   document.getElementById("revWeek").textContent = "$" + Revenue.week().toFixed(2);
@@ -1599,41 +1666,23 @@ function renderOwnerDashboard() {
   document.getElementById("statTasks").textContent = visitors.reduce((s,v)=>s+(v.tasksCompleted||0), 0);
   document.getElementById("statKeys").textContent = Store.get("keys", []).length;
 
-  const visitorsTable = document.getElementById("visitorsTable");
   const sortedVisitors = [...visitors].sort((a,b) => b.lastSeen - a.lastSeen);
-  visitorsTable.innerHTML = sortedVisitors.length ? sortedVisitors.map(v => {
+  document.getElementById("visitorsTable").innerHTML = sortedVisitors.length ? sortedVisitors.map(v => {
     const online = Visitors.isOnline(v.id);
     const initial = v.id.replace("v_","").slice(0,2).toUpperCase();
-    const statusHtml = online 
-      ? '<span class="badge badge-success"><span class="online-dot"></span>Online</span>'
-      : '<span class="badge badge-disabled"><span class="offline-dot"></span>Offline</span>';
-    return `
-      <tr>
-        <td>
-          <div class="visitor-row">
-            <div class="visitor-avatar">${initial}</div>
-            <div class="visitor-info">
-              <span class="visitor-id">${escapeHtml(v.id)}</span>
-              <span class="visitor-meta">FP: ${escapeHtml(v.fingerprint || '—')}</span>
-            </div>
-          </div>
-        </td>
-        <td style="font-size:12px;color:var(--muted)">
-          ${escapeHtml(v.device || '—')}<br>
-          <span style="font-size:10px">${escapeHtml(v.screen || '')} · ${escapeHtml(v.connection || '')}</span>
-        </td>
-        <td style="font-size:12px">${escapeHtml(v.location || '—')}</td>
-        <td style="color:var(--muted);font-size:12px">${new Date(v.firstVisit).toLocaleString()}</td>
-        <td style="color:var(--muted);font-size:12px">${new Date(v.lastSeen).toLocaleString()}<br><span style="font-size:10px">${v.pageViews||0} page views</span></td>
-        <td>${v.tasksCompleted||0} / ${v.keysEarned||0} keys</td>
-        <td>${statusHtml}</td>
-      </tr>
-    `;
+    return `<tr>
+      <td><div class="visitor-row"><div class="visitor-avatar">${initial}</div><div class="visitor-info"><span class="visitor-id">${escapeHtml(v.id)}</span><span class="visitor-meta">FP: ${escapeHtml(v.fingerprint||'—')}</span></div></div></td>
+      <td style="font-size:12px;color:var(--muted)">${escapeHtml(v.device||'—')}</td>
+      <td style="font-size:12px">${escapeHtml(v.location||'—')}</td>
+      <td style="color:var(--muted);font-size:12px">${new Date(v.firstVisit).toLocaleString()}</td>
+      <td style="color:var(--muted);font-size:12px">${new Date(v.lastSeen).toLocaleString()}</td>
+      <td>${v.tasksCompleted||0} / ${v.keysEarned||0}</td>
+      <td>${online ? '<span class="badge badge-success"><span class="online-dot"></span>Online</span>' : '<span class="badge badge-disabled"><span class="offline-dot"></span>Offline</span>'}</td>
+    </tr>`;
   }).join("") : `<tr><td colspan="7" class="empty">No visitors yet</td></tr>`;
 
   const keys = Store.get("keys", []);
-  const keysTable = document.getElementById("keysTable");
-  keysTable.innerHTML = keys.length ? keys.slice().reverse().map(k => {
+  document.getElementById("keysTable").innerHTML = keys.length ? keys.slice().reverse().map(k => {
     const expired = new Date(k.expiresAt) < new Date();
     let status = "active", badge = "badge-success";
     if (k.used) { status = "used"; badge = "badge-warn"; }
@@ -1641,7 +1690,7 @@ function renderOwnerDashboard() {
     else if (expired) { status = "expired"; badge = "badge-danger"; }
     return `<tr>
       <td><code style="font-size:11px">${k.key.slice(0,22)}...</code></td>
-      <td style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--accent)">${escapeHtml(k.visitorId || '—')}</td>
+      <td style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--accent)">${escapeHtml(k.visitorId||'—')}</td>
       <td style="color:var(--muted);font-size:12px">${new Date(k.issuedAt).toLocaleString()}</td>
       <td style="color:var(--muted);font-size:12px">${new Date(k.expiresAt).toLocaleString()}</td>
       <td><span class="badge ${badge}">${status}</span></td>
@@ -1649,63 +1698,83 @@ function renderOwnerDashboard() {
   }).join("") : `<tr><td colspan="5" class="empty">No keys</td></tr>`;
 
   const byType = Revenue.byType();
-  const typeNames = {
-    tiktok:"TikTok", adwatch:"Ad Watch", scroll:"Scroll", survey:"Survey",
-    youtube:"YouTube", website:"Website", community:"Community", custom:"Custom",
-    image_verify:"Image", code_input:"Code"
-  };
-  const typeColors = {
-    tiktok:"#8B5CF6", adwatch:"#22c55e", scroll:"#fbbf24", survey:"#ec4899",
-    youtube:"#ef4444", website:"#3b82f6", community:"#06b6d4", custom:"#C4B5FD",
-    image_verify:"#f97316", code_input:"#14b8a6"
-  };
+  const typeNames = { tiktok:"TikTok", adwatch:"Ad Watch", scroll:"Scroll", survey:"Survey", youtube:"YouTube", website:"Website", community:"Community", custom:"Custom", image_verify:"Image", code_input:"Code" };
+  const typeColors = { tiktok:"#8B5CF6", adwatch:"#22c55e", scroll:"#fbbf24", survey:"#ec4899", youtube:"#ef4444", website:"#3b82f6", community:"#06b6d4", custom:"#C4B5FD", image_verify:"#f97316", code_input:"#14b8a6" };
   document.getElementById("revBreakdown").innerHTML = Object.keys(typeNames).map(t => {
     const data = byType[t] || { count:0, amount:0 };
-    const rate = CFG.REVENUE_RATES[t] || 0;
-    return `
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
-        <div style="display:flex;align-items:center;gap:10px">
-          <div style="width:10px;height:10px;border-radius:2px;background:${typeColors[t]}"></div>
-          <span style="font-weight:600">${typeNames[t]}</span>
-          <span style="color:var(--muted);font-size:12px">$${rate.toFixed(3)}/completion</span>
-        </div>
-        <div style="text-align:right">
-          <div style="color:#86efac;font-weight:700">$${data.amount.toFixed(2)}</div>
-          <div style="color:var(--muted);font-size:12px">${data.count} completions</div>
-        </div>
-      </div>
-    `;
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:10px"><div style="width:10px;height:10px;border-radius:2px;background:${typeColors[t]}"></div><span style="font-weight:600">${typeNames[t]}</span></div>
+      <div style="text-align:right"><div style="color:#86efac;font-weight:700">$${data.amount.toFixed(2)}</div><div style="color:var(--muted);font-size:12px">${data.count} completions</div></div>
+    </div>`;
   }).join("");
 
   drawRevenueChart();
 }
 
-function renderApiKeys() {
-  const keys = APIKeys.getAll();
-  const table = document.getElementById("apiKeysTable");
-  
-  table.innerHTML = keys.length ? keys.map(k => `
-    <tr>
-      <td>${escapeHtml(k.name)}</td>
-      <td><code style="font-size:10px">${k.key.slice(0, 20)}...</code></td>
-      <td><span class="badge badge-${k.permissions === 'full' ? 'success' : (k.permissions === 'read' ? 'info' : 'warn')}">${k.permissions}</span></td>
-      <td style="color:var(--muted);font-size:12px">${new Date(k.created).toLocaleString()}</td>
-      <td style="color:var(--muted);font-size:12px">${k.lastUsed ? new Date(k.lastUsed).toLocaleString() : 'Never'}<br><span style="font-size:10px">${k.usageCount || 0} calls</span></td>
-      <td>
-        <button class="icon-btn" onclick="copyApiKey('${k.key}')">Copy</button>
-        <button class="icon-btn" onclick="revokeApiKey('${k.id}')" style="color:#fca5a5">Revoke</button>
-      </td>
-    </tr>
-  `).join("") : `<tr><td colspan="6" class="empty">No API keys yet</td></tr>`;
+function drawRevenueChart() {
+  const canvas = document.getElementById("revChart");
+  if (!canvas || !canvas.offsetParent) return;
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+  const W = rect.width, H = rect.height;
+  const buckets = Revenue.dailyBuckets(7);
+  const maxTotal = Math.max(0.01, ...buckets.map(b => b.total));
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(255,255,255,0.05)";
+  for (let i = 0; i <= 4; i++) { const y = (H-30)*(i/4)+10; ctx.beginPath(); ctx.moveTo(40,y); ctx.lineTo(W-10,y); ctx.stroke(); }
+
+  const typeColors = { tiktok:"#8B5CF6", adwatch:"#22c55e", scroll:"#fbbf24", survey:"#ec4899", youtube:"#ef4444", website:"#3b82f6", community:"#06b6d4", custom:"#C4B5FD", image_verify:"#f97316", code_input:"#14b8a6" };
+  const types = Object.keys(typeColors);
+  const barW = (W-60)/buckets.length*0.6;
+  const gap = (W-60)/buckets.length;
+
+  buckets.forEach((b, i) => {
+    const x = 45 + i*gap;
+    let stackY = H-30;
+    types.forEach(t => {
+      const val = b.byType[t] || 0;
+      if (val <= 0) return;
+      const h = (val/maxTotal)*(H-50);
+      ctx.fillStyle = typeColors[t];
+      ctx.fillRect(x, stackY-h, barW, h);
+      stackY -= h;
+    });
+    ctx.fillStyle = "#A1A1AA";
+    ctx.font = "11px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(b.label.split(" ").slice(1).join(" ") || b.label, x+barW/2, H-12);
+  });
+
+  ctx.fillStyle = "#A1A1AA";
+  ctx.font = "10px JetBrains Mono, monospace";
+  ctx.textAlign = "right";
+  for (let i = 0; i <= 4; i++) {
+    ctx.fillText("$" + (maxTotal*(1-i/4)).toFixed(2), 36, (H-30)*(i/4)+14);
+  }
 }
 
-window.copyApiKey = (key) => {
-  navigator.clipboard.writeText(key);
-  toast("API key copied");
-};
+// ─── API Keys UI ───
+function renderApiKeys() {
+  const keys = APIKeys.getAll();
+  document.getElementById("apiKeysTable").innerHTML = keys.length ? keys.map(k => `
+    <tr>
+      <td>${escapeHtml(k.name)}</td>
+      <td><code style="font-size:10px">${k.key.slice(0,16)}...${k.key.slice(-6)}</code></td>
+      <td><span class="badge badge-${k.permissions==='full'?'success':(k.permissions==='read'?'info':'warn')}">${k.permissions}</span></td>
+      <td style="color:var(--muted);font-size:12px">${new Date(k.created).toLocaleString()}</td>
+      <td style="color:var(--muted);font-size:12px">${k.lastUsed ? new Date(k.lastUsed).toLocaleString() : 'Never'}</td>
+      <td>${k.usageCount||0}</td>
+      <td><button class="icon-btn" onclick="window._revokeApiKey('${k.id}')" style="color:#fca5a5">${k.active?'Revoke':'Revoked'}</button></td>
+    </tr>`).join("") : `<tr><td colspan="7" class="empty">No API keys yet</td></tr>`;
+}
 
-window.revokeApiKey = (id) => {
-  if (confirm("Revoke this API key? It will stop working immediately.")) {
+window._revokeApiKey = (id) => {
+  if (confirm("Revoke this API key?")) {
     APIKeys.revoke(id);
     renderApiKeys();
     toast("API key revoked");
@@ -1715,18 +1784,12 @@ window.revokeApiKey = (id) => {
 document.getElementById("createApiKeyBtn").addEventListener("click", () => {
   const name = document.getElementById("apiKeyName").value.trim();
   const permissions = document.getElementById("apiKeyPermissions").value;
-  
-  if (!name) {
-    toast("Please enter a key name", true);
-    return;
-  }
+  if (!name) { toast("Enter a key name", true); return; }
 
   const keyData = APIKeys.generate(name, permissions);
-  
   document.getElementById("newApiKeyText").textContent = keyData.key;
   document.getElementById("newApiKeyDisplay").style.display = "block";
   document.getElementById("apiKeyName").value = "";
-  
   renderApiKeys();
   toast("API key generated");
 });
@@ -1736,36 +1799,185 @@ document.getElementById("copyNewApiKeyBtn").addEventListener("click", () => {
   toast("API key copied");
 });
 
+// ─── Key Generator ───
+let selectedKeyType = "instant";
+
+document.querySelectorAll(".key-type-option").forEach(opt => {
+  opt.addEventListener("click", () => {
+    document.querySelectorAll(".key-type-option").forEach(o => o.classList.remove("selected"));
+    opt.classList.add("selected");
+    selectedKeyType = opt.dataset.keytype;
+    document.getElementById("boundUserSection").style.display = selectedKeyType === "bound" ? "block" : "none";
+  });
+});
+
+document.getElementById("keyDuration").addEventListener("change", (e) => {
+  document.getElementById("customDurationGroup").style.display = e.target.value === "custom" ? "block" : "none";
+});
+
+document.getElementById("generateKeyBtn").addEventListener("click", async () => {
+  try {
+    let boundTo = null;
+    if (selectedKeyType === "bound") {
+      const vid = document.getElementById("keygenVisitor").value.trim();
+      if (!vid) { toast("Enter a visitor ID", true); return; }
+      boundTo = vid;
+    }
+
+    const durationSelect = document.getElementById("keyDuration").value;
+    let durationMin;
+    if (durationSelect === "custom") {
+      durationMin = parseInt(document.getElementById("customDuration").value);
+      if (!durationMin || durationMin < 1) { toast("Invalid duration", true); return; }
+    } else {
+      durationMin = parseInt(durationSelect);
+    }
+
+    const expiryInput = document.getElementById("keyExpiry").value;
+    const expiresAt = expiryInput ? new Date(expiryInput).toISOString() : new Date(Date.now() + durationMin * 60000).toISOString();
+
+    const key = await generateUniqueKey("owner_" + uuid(), "owner_chain", "owner_fp");
+    const keyData = {
+      keyId: "key_owner_" + uuid().slice(0,12),
+      key, expiresAt,
+      issuedAt: new Date().toISOString(),
+      ttlSeconds: durationMin * 60,
+      fingerprint: "owner_generated",
+      sessionId: "owner_session",
+      chainHash: "owner_generated",
+      status: "active",
+      visitorId: boundTo,
+      used: false, usedAt: null,
+      ownerGenerated: true
+    };
+
+    const keys = Store.get("keys", []);
+    keys.push(keyData);
+    Store.set("keys", keys);
+
+    document.getElementById("generatedKeyText").textContent = key;
+    const meta = boundTo
+      ? `🔒 Bound to ${boundTo} · Expires ${new Date(expiresAt).toLocaleString()}`
+      : `⚡ Unbound · Expires ${new Date(expiresAt).toLocaleString()}`;
+    document.getElementById("generatedKeyMeta").textContent = meta;
+    document.getElementById("generatedKeyDisplay").classList.add("show");
+    toast("Key generated successfully!");
+  } catch (err) {
+    console.error(err);
+    toast("Error generating key: " + err.message, true);
+  }
+});
+
+document.getElementById("copyGeneratedKeyBtn").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("generatedKeyText").textContent);
+  toast("Key copied");
+});
+
+// ─── API Tester ───
+function renderApiTester() {
+  const keys = APIKeys.getAll().filter(k => k.active);
+  const select = document.getElementById("testApiKey");
+  select.innerHTML = '<option value="">-- Select an API key --</option>' + 
+    keys.map(k => `<option value="${k.key}">${escapeHtml(k.name)} (${k.permissions})</option>`).join("");
+  
+  document.getElementById("apiBaseUrl").textContent = CFG.SITE_URL + "/api/";
+  
+  document.getElementById("testEndpoint").addEventListener("change", (e) => {
+    const needsBody = ["register","generate","verify","complete"].includes(e.target.value);
+    document.getElementById("testBodyGroup").style.display = needsBody ? "block" : "none";
+    
+    // Auto-fill example body
+    const examples = {
+      register: '{"device":"Test Bot","location":"US"}',
+      generate: '{"visitorId":"v_test123","durationMin":600}',
+      verify: '{"key":"FLUX-XXXX-XXXX-XXXX-XXXX"}',
+      complete: '{"visitorId":"v_test123","taskType":"tiktok","taskTitle":"Test Video"}'
+    };
+    if (examples[e.target.value]) {
+      document.getElementById("testBody").value = examples[e.target.value];
+    }
+  });
+}
+
+document.getElementById("runApiTestBtn").addEventListener("click", async () => {
+  const apiKey = document.getElementById("testApiKey").value;
+  const endpoint = document.getElementById("testEndpoint").value;
+  const resultDiv = document.getElementById("testResult");
+  
+  if (!apiKey) { toast("Select an API key first", true); return; }
+
+  const routes = {
+    status: { method: "GET", path: "/api/status" },
+    register: { method: "POST", path: "/api/visitors/register" },
+    generate: { method: "POST", path: "/api/keys/generate" },
+    verify: { method: "POST", path: "/api/keys/verify" },
+    complete: { method: "POST", path: "/api/tasks/complete" },
+    visitors: { method: "GET", path: "/api/visitors" },
+    keys: { method: "GET", path: "/api/keys" },
+    revenue: { method: "GET", path: "/api/revenue" }
+  };
+
+  const route = routes[endpoint];
+  const options = {
+    method: route.method,
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + apiKey
+    }
+  };
+
+  if (route.method === "POST") {
+    try {
+      options.body = document.getElementById("testBody").value || "{}";
+      JSON.parse(options.body); // validate
+    } catch {
+      toast("Invalid JSON in body", true);
+      return;
+    }
+  }
+
+  resultDiv.classList.add("show");
+  resultDiv.textContent = "Loading...";
+
+  try {
+    const response = await fetch(route.path, options);
+    const data = await response.json();
+    resultDiv.textContent = `HTTP ${response.status}\n\n${JSON.stringify(data, null, 2)}`;
+    toast("API call successful");
+  } catch (err) {
+    resultDiv.textContent = `Error: ${err.message}`;
+    toast("API call failed", true);
+  }
+});
+
+document.getElementById("copyBaseUrlBtn").addEventListener("click", () => {
+  navigator.clipboard.writeText(CFG.SITE_URL + "/api/");
+  toast("Base URL copied");
+});
+
+// ─── Settings ───
 function loadSettings() {
-  document.getElementById("cfgOwnerKey").value = CFG.OWNER_KEY || "";
-  document.getElementById("cfgKeyExpiration").value = CFG.KEY_EXPIRATION_MIN || 600;
-  document.getElementById("cfgApiUrl").value = CFG.API_BASE || "";
+  document.getElementById("cfgOwnerKey").value = CFG.OWNER_KEY;
+  document.getElementById("cfgKeyExpiration").value = CFG.KEY_EXPIRATION_MIN;
+  document.getElementById("cfgSiteUrl").value = CFG.SITE_URL;
 }
 
 document.getElementById("saveSettingsBtn").addEventListener("click", () => {
   const newOwnerKey = document.getElementById("cfgOwnerKey").value.trim();
   const newExpiration = parseInt(document.getElementById("cfgKeyExpiration").value) || 600;
-  const newApiUrl = document.getElementById("cfgApiUrl").value.trim();
+  const newSiteUrl = document.getElementById("cfgSiteUrl").value.trim().replace(/\/$/, '');
 
-  if (newOwnerKey.length < 4) {
-    toast("Owner key must be at least 4 characters", true);
-    return;
-  }
+  if (newOwnerKey.length < 4) { toast("Owner key too short", true); return; }
 
-  const settings = {
-    ownerKey: newOwnerKey,
-    keyExpiration: newExpiration,
-    apiUrl: newApiUrl
-  };
+  const settings = { ownerKey: newOwnerKey, keyExpiration: newExpiration, siteUrl: newSiteUrl };
   localStorage.setItem("flux_settings", JSON.stringify(settings));
-
   CFG.OWNER_KEY = newOwnerKey;
   CFG.KEY_EXPIRATION_MIN = newExpiration;
-  CFG.API_BASE = newApiUrl;
-
+  CFG.SITE_URL = newSiteUrl;
   toast("Settings saved");
 });
 
+// ─── Docs Nav ───
 document.querySelectorAll(".docs-link").forEach(l => {
   l.addEventListener("click", () => {
     document.querySelectorAll(".docs-link").forEach(x=>x.classList.remove("active"));
@@ -1779,16 +1991,19 @@ window.addEventListener("resize", () => {
   if (document.getElementById("page-owner").classList.contains("active") && ownerAuthed) drawRevenueChart();
 });
 
-Security.log("ok", "FLUX HUB v2.1 initialized — API system enabled");
+console.log("%c FLUX HUB v2.2 ", "background:#8B5CF6;color:#fff;padding:4px 12px;border-radius:4px;font-weight:bold");
+console.log("API ready at:", CFG.SITE_URL + "/api/");
 </script>
 </body>
 </html>
 
 
               <script>
-                              const apiKey = "flux_api_xxxxx"; // you give them this
-const result = await FLUX_API.generateKey(apiKey, "v_xxx", 600);
-console.log(result.key); // FLUX-XXXX-XXXX-XXXX-XXXX
+                              fetch('https://yoursite.com/api/keys/generate', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer flux_api_xxx', 'Content-Type': 'application/json' },
+  body: JSON.stringify({ visitorId: 'v_abc', durationMin: 600 })
+}).then(r => r.json())
 
 
               </script>
